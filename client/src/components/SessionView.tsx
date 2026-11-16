@@ -3,6 +3,7 @@ import { PrescribedSession, PerformedSession, SetResult, Exercise, SessionStatus
 import { ExerciseView } from './ExerciseView';
 import { ExerciseProgressGrid } from './ExerciseProgressGrid';
 import { SwipeToFinish } from './SwipeToFinish';
+import { SessionNotes } from './SessionNotes';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, CheckCircle2, MoreVertical, Timer, Send } from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -226,10 +227,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
 
       {session.notes && (
         <div className="px-4 pt-4 w-full max-w-2xl">
-          <Card className="p-4 bg-gray-50 border-blue-200">
-            <h3 className="font-semibold text-blue-900 mb-2">Session Notes</h3>
-            <p className="text-sm text-blue-800">{session.notes}</p>
-          </Card>
+          <SessionNotes sessionId={session.id} notes={session.notes} />
         </div>
       )}
 
