@@ -47,6 +47,8 @@ A single JSON object (the `Week[]` array shape is retired):
 `PrescribedSession`: `{ id, theme, name, plannedDate?, warmup?, notes?, exercises: [{ id, name, groupLabel?, warmupSets, workingSets, reps, targetLoad, restSeconds, notes?, sets: [] }] }`.
 `PerformedSession`: the prescription fields plus `performedDate`, `startedAt?`, `departedAt?`, `sealed?` (`"departure" | "auto" | "chat"`), `note?`, and `exercises[].sets` filled with what was logged.
 
+**Session notes format.** `PrescribedSession.notes` renders collapsed by default (title + first line as teaser; tap to expand, open state kept per session in `localStorage` key `llr_notes_open:<sessionId>`). Expanded: blank lines split sections, a line that is only `**Label**` is a heading, `- ` lines are bullets, inline `**bold**` is bold; all as text nodes, no HTML. Plain one-paragraph notes still work (teaser = first sentence). Brain side: `skills/workout-plan.md` § Session notes format.
+
 ### The rules both sides hold
 
 - **Absolute IDs.** Session IDs (`s-<YYYY-MM-DD>-<slug>`, e.g. `s-2026-06-09-lower-heavy`) are minted by the brain and **opaque to the client** — routing tokens only, never parsed for position. An ID refers to one prescription forever; a revised prescription arrives under a new ID. Exercise IDs are `<sessionId>-e<n>`.
