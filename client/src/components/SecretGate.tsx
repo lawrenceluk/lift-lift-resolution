@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { isPrototype } from '@/lib/prototype';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { getAppSecret, setAppSecret, clearAppSecret, SECRET_REJECTED_EVENT } from '@/lib/api';
@@ -66,7 +67,7 @@ export function SecretGate({ children }: { children: ReactNode }) {
     setHasSecret(false);
   };
 
-  if (!hasSecret) {
+  if (!hasSecret && !isPrototype) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white px-4">
         <form

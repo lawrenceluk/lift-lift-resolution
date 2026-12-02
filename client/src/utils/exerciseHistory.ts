@@ -1,4 +1,6 @@
-import { PerformedSession, Exercise, SetResult } from '@/types/workout';
+import { PerformedSession, Exercise, SetResult, SetMeasure } from '@/types/workout';
+
+import { measureOf } from './setFormat';
 
 export interface ExerciseHistoryEntry {
   sessionId: string;
@@ -47,7 +49,8 @@ export function findExerciseHistory(
  *  "last time" placeholder shown in the set logger. */
 export function lastPerformance(
   history: ExerciseHistoryEntry[],
-  targetLoad: string
+  targetLoad: string,
+  measure: SetMeasure = 'reps'
 ): SetResult | null {
   const isBodyweight = (load: string) =>
     load.toLowerCase().includes('bodyweight') || load.toLowerCase() === 'bw';
@@ -55,7 +58,7 @@ export function lastPerformance(
 
   for (const entry of history) {
     if (isBodyweight(entry.exercise.targetLoad) !== currentIsBodyweight) continue;
-    const completed = entry.sets.filter((s) => s.completed);
+    const completed = entry.sets.filter((s) => s.completed && measureOf(s) === measure);
     if (completed.length > 0) return completed[completed.length - 1];
   }
   return null;

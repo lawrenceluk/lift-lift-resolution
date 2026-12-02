@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { SetResult, Exercise } from '@/types/workout';
+import { SetResult, Exercise, SetMeasure, LoadUnit } from '@/types/workout';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CheckCircle2, X, Check, CircleSlash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RestTimer } from './RestTimer';
 import { motion } from 'framer-motion';
+import { measureOf, unitOf, setAmount, convertWeight, weightLabel } from '@/utils/setFormat';
 
 interface SetLoggerProps {
   exercise: Exercise;
@@ -14,6 +15,7 @@ interface SetLoggerProps {
   /** View-only journal mode — render logged sets, no inputs. */
   readOnly?: boolean;
   onAddSet: (set: SetResult) => void;
+  onFormatChange?: (updates: Partial<Exercise>) => void;
   onUpdateSet: (setNumber: number, updates: Partial<SetResult>) => void;
   onDeleteSet: (setNumber: number) => void;
 }
@@ -23,9 +25,12 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
   lastSet,
   readOnly = false,
   onAddSet,
+  onFormatChange,
   onUpdateSet,
   onDeleteSet,
 }) => {
+  const measure = exercise.measure ?? 'reps';
+  const unit = exercise.unit ?? 'lb';
   const [newSetData, setNewSetData] = useState<{
     reps: string;
     weight: string;
@@ -48,11 +53,15 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
 
   const [isCompleted, setIsCompleted] = useState(false);
 
+  // The store clones sets when updating format defaults. Only a content change
+  // should hydrate inputs; a reference change would erase an in-progress draft.
+  const setsKey = JSON.stringify(exercise.sets);
+
   // Pre-fill from this session's most recent set; otherwise show last time's
   // numbers (from the performed records) as placeholders only.
   useEffect(() => {
-    if (exercise.sets.length > 0) {
-      const last = exercise.sets[exercise.sets.length - 1];
+    const last = [...exercise.sets].reverse().find(s => s.completed && measureOf(s) === measure);
+    if (last) {
 
       const isBodyweight =
         exercise.targetLoad.toLowerCase().includes('bodyweight') ||
@@ -61,8 +70,8 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
 
       if (!(isBodyweight && setHasWeight)) {
         const filled = {
-          reps: last.reps ? last.reps.toString() : '',
-          weight: last.weight ? last.weight.toString() : '',
+          reps: String(setAmount(last) || ''),
+          weight: last.weight ? String(convertWeight(last.weight, unitOf(last), unit)) : '',
           rir: last.rir !== undefined ? last.rir.toString() : '',
         };
         setNewSetData(filled);
@@ -71,28 +80,29 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
       }
     }
 
-    if (lastSet) {
+    setNewSetData({ reps: '', weight: '', rir: '' });
+    if (lastSet && measureOf(lastSet) === measure) {
       setPlaceholderData({
-        reps: lastSet.reps ? lastSet.reps.toString() : '',
-        weight: lastSet.weight ? lastSet.weight.toString() : '',
+        reps: String(setAmount(lastSet) || ''),
+        weight: lastSet.weight ? String(convertWeight(lastSet.weight, unitOf(lastSet), unit)) : '',
         rir: lastSet.rir !== undefined ? lastSet.rir.toString() : '',
       });
       return;
     }
 
     setPlaceholderData({ reps: '', weight: '', rir: '' });
-  }, [exercise.sets, exercise.name, exercise.targetLoad, lastSet]);
+  }, [setsKey, exercise.id, exercise.name, exercise.targetLoad]);
 
-  // Validation: a logged set is a fact — it needs real reps. Input wins,
+  // Validation: a logged set needs a real positive count or duration. Input wins,
   // placeholder backs it up; zero/empty/garbage doesn't make a set.
   const effectiveReps =
     newSetData.reps.trim() !== '' ? newSetData.reps.trim() : placeholderData.reps.trim();
-  const parsedReps = parseInt(effectiveReps, 10);
-  const repsValid = Number.isFinite(parsedReps) && parsedReps > 0;
+  const parsedReps = Number(effectiveReps);
+  const repsValid = Number.isInteger(parsedReps) && parsedReps > 0;
   const weightTrim = newSetData.weight.trim() !== '' ? newSetData.weight.trim() : placeholderData.weight.trim();
-  const parsedWeight = weightTrim !== '' ? parseFloat(weightTrim) : undefined;
+  const parsedWeight = weightTrim !== '' ? Number(weightTrim) : undefined;
   const weightValid = parsedWeight === undefined || (Number.isFinite(parsedWeight) && parsedWeight >= 0);
-  const canFinishSet = repsValid && weightValid;
+  const canFinishSet = repsValid && weightValid && !isCompleted;
 
   // The most recent set actually logged this session — the rest-timer origin.
   const lastFinishedSet = [...exercise.sets]
@@ -108,9 +118,12 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
 
     const newSet: SetResult = {
       setNumber,
-      reps: parsedReps,
+      reps: measure === 'reps' ? parsedReps : 0,
+      ...(measure === 'seconds' ? { seconds: parsedReps } : {}),
+      measure,
+      unit,
       weight: parsedWeight && parsedWeight > 0 ? parsedWeight : undefined,
-      weightUnit: 'lbs',
+      weightUnit: unit === 'lb' ? 'lbs' : 'kg',
       rir: Number.isFinite(parsedRir as number) ? parsedRir : undefined,
       completed: true,
       loggedAt: new Date().toISOString(),
@@ -136,7 +149,9 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
     const newSet: SetResult = {
       setNumber,
       reps: 0,
-      weightUnit: 'lbs',
+      measure,
+      unit,
+      weightUnit: unit === 'lb' ? 'lbs' : 'kg',
       completed: false,
       skipped: true,
     };
@@ -144,7 +159,25 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
     onAddSet(newSet);
   };
 
-  const targetReps = exercise.reps.includes('-')
+  const changeMeasure = (next: SetMeasure) => {
+    if (next === measure) return;
+    // A count is not a duration. Never reinterpret a typed or historical count.
+    setNewSetData(d => ({ ...d, reps: '' }));
+    setPlaceholderData(d => ({ ...d, reps: '' }));
+    onFormatChange?.({ measure: next });
+  };
+  const changeUnit = (next: LoadUnit) => {
+    if (next === unit) return;
+    const converted = (value: string) => value.trim() && Number.isFinite(Number(value))
+      ? String(convertWeight(Number(value), unit, next)) : value;
+    setNewSetData(d => ({ ...d, weight: converted(d.weight) }));
+    setPlaceholderData(d => ({ ...d, weight: converted(d.weight) }));
+    onFormatChange?.({ unit: next });
+  };
+
+  const targetReps = exercise.measure === 'seconds'
+    ? /s(?:ec(?:ond)?s?)?\b/i.test(exercise.reps) ? exercise.reps : `${exercise.reps} seconds`
+    : exercise.reps.includes('-')
     ? exercise.reps
     : `${exercise.reps} reps`;
 
@@ -188,13 +221,13 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
             <>
               <div className="grid grid-cols-3 gap-2 text-sm">
                 <div>
-                  <span className="text-xs text-gray-600">Reps:</span>
-                  <p className="font-semibold">{set.reps === 0 ? '-' : set.reps}</p>
+                  <span className="text-xs text-gray-600">{measureOf(set) === 'seconds' ? 'Seconds:' : 'Reps:'}</span>
+                  <p className="font-semibold">{setAmount(set) || '-'}</p>
                 </div>
                 <div>
                   <span className="text-xs text-gray-600">Weight:</span>
                   <p className="font-semibold">
-                    {set.weight ? `${set.weight} ${set.weightUnit}` : 'BW'}
+                    {set.weight ? `${set.weight} ${weightLabel(set)}` : 'BW'}
                   </p>
                 </div>
                 <div>
@@ -224,19 +257,29 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
               )}
             </div>
             <button
+              disabled={isCompleted}
               onClick={handleSkipSet}
               className="text-xs text-gray-500 hover:text-gray-700 underline"
             >
               Skip
             </button>
           </div>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div role="group" aria-label="Set type" className="inline-flex rounded-lg bg-gray-200 p-1">
+              {(['reps', 'seconds'] as const).map(value => <button key={value} type="button" disabled={isCompleted} aria-pressed={measure === value} onClick={() => changeMeasure(value)} className={`min-h-11 px-3 rounded-md text-sm ${measure === value ? 'bg-white shadow-sm font-semibold' : 'text-gray-600'}`}>{value === 'reps' ? 'Reps' : 'Seconds'}</button>)}
+            </div>
+            <div role="group" aria-label="Weight unit" className="inline-flex rounded-lg bg-gray-200 p-1">
+              {(['lb', 'kg'] as const).map(value => <button key={value} type="button" disabled={isCompleted} aria-pressed={unit === value} onClick={() => changeUnit(value)} className={`min-h-11 min-w-11 rounded-md text-sm ${unit === value ? 'bg-white shadow-sm font-semibold' : 'text-gray-600'}`}>{value}</button>)}
+            </div>
+          </div>
           <div className="grid grid-cols-3 gap-2 mb-3">
             <div>
-              <label className="text-xs text-gray-600 block mb-1">Reps</label>
+              <label className="text-xs text-gray-600 block mb-1">{measure === 'seconds' ? 'Seconds' : 'Reps'}</label>
               <Input
                 type="number"
                 inputMode="numeric"
                 min={1}
+                aria-label={measure === 'seconds' ? 'Seconds' : 'Reps'}
                 value={newSetData.reps}
                 onChange={(e) =>
                   setNewSetData({ ...newSetData, reps: e.target.value })
@@ -256,12 +299,14 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
                 type="number"
                 inputMode="decimal"
                 min={0}
+                aria-label="Weight"
+                step="any"
                 value={newSetData.weight}
                 onChange={(e) =>
                   setNewSetData({ ...newSetData, weight: e.target.value })
                 }
                 onClick={(e) => e.currentTarget.select()}
-                placeholder={placeholderData.weight || 'lbs'}
+                placeholder={placeholderData.weight || unit}
                 className="h-12 text-base"
               />
             </div>
@@ -271,6 +316,7 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
                 type="number"
                 inputMode="numeric"
                 min={0}
+                aria-label="RIR"
                 value={newSetData.rir}
                 onChange={(e) =>
                   setNewSetData({ ...newSetData, rir: e.target.value })
@@ -285,9 +331,9 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
               />
             </div>
           </div>
-          {!canFinishSet && (
+          {!canFinishSet && !isCompleted && (
             <p className="text-xs text-gray-500 mb-2">
-              {repsValid ? 'Check the weight — it doesn’t parse.' : 'Enter reps to log this set.'}
+              {repsValid ? 'Check the weight — it doesn’t parse.' : `Enter ${measure} to log this set.`}
             </p>
           )}
           <motion.button

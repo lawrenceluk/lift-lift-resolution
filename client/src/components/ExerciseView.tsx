@@ -79,8 +79,8 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
 
   // The "last time" set shown as placeholders in the set logger.
   const lastSet = useMemo(
-    () => lastPerformance(exerciseHistory, exercise.targetLoad),
-    [exerciseHistory, exercise.targetLoad]
+    () => lastPerformance(exerciseHistory, exercise.targetLoad, exercise.measure ?? 'reps'),
+    [exerciseHistory, exercise.targetLoad, exercise.measure]
   );
 
 
@@ -309,6 +309,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                 lastSet={lastSet}
                 readOnly={readOnly}
                 onAddSet={onAddSet}
+                onFormatChange={onUpdateExercise}
                 onUpdateSet={onUpdateSet}
                 onDeleteSet={onDeleteSet}
               />

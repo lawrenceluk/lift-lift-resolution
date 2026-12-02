@@ -107,3 +107,25 @@ Stale Supabase/OpenRouter vars from the old app are now ignored; remove them if 
 
 - Push this branch to `main` until it's been used and trusted.
 - Add an in-frontend coach/library/generation — those live in the Point One brain by design (thin-limb).
+
+## Proposed set formats (prototype branch; approval required before rollout)
+
+The active seam types are in `client/src/types/workout.ts`; `shared/schema.ts` is retired auth scaffolding. Schema stays 2. No migrations or historical rewrites.
+
+1. Exercises gain optional `measure: "reps" | "seconds"` and `unit: "lb" | "kg"`, defaulting to reps/lb. These are the next-set defaults for that exercise in that session, persisted with device state and delivery; they are not a global setting.
+2. The existing prescription `reps` string remains the target text (e.g. `"30s/side"` with `measure: "seconds"`). It is never inferred from movement names or old prose. A planned timed set requires no extra tap; an untyped legacy prescription takes one tap on Seconds.
+3. Every newly logged set carries its own `measure` and `unit`. Rep sets use `reps`; timed sets use `seconds` with `reps: 0` for old consumers. Timed duration must be a positive whole number of seconds. Skips carry the format but are not measured work.
+4. `weight` is stored in the explicitly selected `unit`, with legacy `weightUnit: "lbs" | "kg"` also emitted consistently. Readers use `unit`, then `weightUnit`, then lb. Switching units converts only the draft/placeholder (to two decimal places); it never changes completed sets or the textual prescription. Historical records with no `measure` always mean reps, independent of the exercise's current default. Historical labels retain `lbs` spelling.
+5. Seconds are not reps and never contribute to rep-volume. Mixed-unit rep sessions show “Mixed units” rather than summing incompatible loads. Last-time placeholders require the same measure and load kind, and convert their load into the chosen input unit.
+
+Example actual: `{ "setNumber": 1, "measure": "seconds", "seconds": 30, "reps": 0, "weight": 20, "unit": "kg", "weightUnit": "kg", "completed": true }`.
+
+**Brain change required, not applied here:** update Point One's `skills/workout-plan.md` to emit explicit exercise `measure`/`unit`, understand `seconds` and set-local units when ingesting, and exclude timed work from rep progression/volume. Existing `30s/side` suitcase holds and `30s` planks should receive `measure: "seconds"` in a newly minted prescription. Do not reinterpret old logged reps as duration. The brain must preserve per-set overrides and never treat `reps: 0` in a timed set as a failed rep set.
+
+**Extension boundary:** measurement and load units are separate. Later distance work can add a measure and distance value/unit to this same selector/input position; added bodyweight and assistance belong to a separate load-kind field, with a nonnegative load magnitude (never overload kg/lb or the sign of weight). These are contract directions only, not supported values or new controls in this prototype. Do not emit them until the frontend and brain both support them.
+
+### Isolated approval prototype
+
+`npm ci && npm run build:prototype`, then `npx vite preview --outDir dist/prototype --host 0.0.0.0 --port 5089`. This is a static client build with synthetic data, a visible prototype banner, and separate `llr_prototype_v1` cache. All API operations are intercepted before fetch; session delivery returns `ok: false`, keeping records device-only. It starts no Express/git/database store and requires no credentials. Never deploy this build to the production service. Normal builds do not enable it.
+
+Validation: `npm run check`, `npm run test:e2e` (throwaway git seam), `npm run test:compat`, `npm run test:format` (against that static preview). `LLR_HISTORY_FILE=/private/path/program.json npm run test:compat` compares exact read-only set markup with base commit `66390269f05c54cb67e34562f4104d89321d8986` and checks history volume, round-trip preservation, and measure compatibility. Personal source JSON must stay outside this repository; only synthetic screenshot artifacts belong in the PR.
