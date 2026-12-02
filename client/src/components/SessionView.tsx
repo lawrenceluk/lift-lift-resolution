@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { PrescribedSession, PerformedSession, SetResult, Exercise, SessionStatus } from '@/types/workout';
+import { PrescribedSession, PerformedSession, SetResult, Exercise, SessionStatus, LoadUnit } from '@/types/workout';
 import { ExerciseView } from './ExerciseView';
 import { ExerciseProgressGrid } from './ExerciseProgressGrid';
 import { SwipeToFinish } from './SwipeToFinish';
@@ -25,6 +25,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 
 interface SessionViewProps {
+  defaultUnit?: LoadUnit;
   session: PrescribedSession | PerformedSession;
   status: SessionStatus;
   /** False for ingested history and past sealed sessions — view-only journal. */
@@ -47,6 +48,7 @@ interface SessionViewProps {
 
 export const SessionView: React.FC<SessionViewProps> = ({
   session,
+  defaultUnit = 'lb',
   status,
   editable,
   performedRecords,
@@ -255,6 +257,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
             }}
           >
           <ExerciseView
+            defaultUnit={defaultUnit}
             exercise={exercise}
             readOnly={!editable}
             currentSessionId={session.id}

@@ -4,11 +4,19 @@
  * skills/workout-plan.md. The Week[] shape is retired.
  */
 
+export type SetMeasure = 'reps' | 'seconds';
+export type LoadUnit = 'lb' | 'kg';
+
 export interface SetResult {
+  /** Absent on legacy sets means reps; never inherit a later exercise edit. */
+  measure?: SetMeasure;
+  seconds?: number;
+  /** Explicit unit for new sets. Legacy weightUnit remains readable. */
+  unit?: LoadUnit;
   setNumber: number;
   reps: number;
   weight?: number;
-  weightUnit: 'lbs' | 'kg';
+  weightUnit?: 'lbs' | 'kg';
   rir?: number;
   completed: boolean;
   skipped?: boolean;
@@ -18,6 +26,9 @@ export interface SetResult {
 }
 
 export interface Exercise {
+  /** Defaults for the next set. Existing sets retain their own type/unit. */
+  measure?: SetMeasure;
+  unit?: LoadUnit;
   id: string; // `<sessionId>-e<n>` — opaque, minted by the brain
   name: string;
   groupLabel?: string;
@@ -70,6 +81,8 @@ export interface ProgramBlock {
 
 /** The program envelope the brain writes (program.json). */
 export interface ProgramEnvelope {
+  /** Brain-authored user/plan preference; exercises may override. */
+  defaults?: { unit?: LoadUnit };
   schema: number; // 2
   generation: number; // monotonic — all freshness behavior keys off this
   generatedAt: string;

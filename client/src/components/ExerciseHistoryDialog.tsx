@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { measureOf, setAmount, weightLabel, totalVolume } from '@/utils/setFormat';
 import { format } from 'date-fns';
 import {
   Dialog,
@@ -92,31 +93,7 @@ export const ExerciseHistoryDialog: React.FC<ExerciseHistoryDialogProps> = ({
     formatDate(entry.performedDate);
 
   const calculateVolume = (entry: ExerciseHistoryEntry): string => {
-    const completedSets = entry.sets.filter((s) => s.completed);
-    let totalVolume = 0;
-    let hasBodyweight = false;
-
-    completedSets.forEach((set) => {
-      if (set.weight) {
-        totalVolume += set.reps * set.weight;
-      } else {
-        hasBodyweight = true;
-      }
-    });
-
-    if (totalVolume === 0 && hasBodyweight) {
-      return 'BW only';
-    }
-
-    if (totalVolume === 0) {
-      return '-';
-    }
-
-    // Get the unit from the first set with weight
-    const firstSetWithWeight = completedSets.find((s) => s.weight);
-    const unit = firstSetWithWeight?.weightUnit || 'kg';
-
-    return `${totalVolume.toLocaleString()} ${unit}`;
+    return totalVolume(entry.sets);
   };
 
   const renderSets = (entry: ExerciseHistoryEntry): JSX.Element | null => {
@@ -129,11 +106,11 @@ export const ExerciseHistoryDialog: React.FC<ExerciseHistoryDialogProps> = ({
     return (
       <div className="flex flex-col gap-1.5">
         {completedSets.map((set, idx) => {
-          const weight = set.weight ? `${set.weight}${set.weightUnit}` : 'BW';
+          const weight = set.weight ? `${set.weight}${weightLabel(set)}` : 'BW';
           const rirText = set.rir !== undefined ? ` @${set.rir}` : '';
           return (
             <Badge key={idx} variant="secondary" className="justify-start font-mono text-xs w-fit">
-              <span className="font-semibold">{set.reps}</span>
+              <span className="font-semibold">{setAmount(set)}{measureOf(set) === 'seconds' ? 's' : ''}</span>
               <span className="mx-1">×</span>
               <span className="font-semibold">{weight}</span>
               {rirText && <span className="text-gray-500 ml-1">{rirText}</span>}

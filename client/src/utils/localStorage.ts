@@ -8,7 +8,8 @@ import { ProgramEnvelope, LocalSession } from '@/types/workout';
  * exactly why those deliver eagerly.
  */
 
-const STORAGE_KEY = 'po_workout_v2';
+import { isPrototype } from '@/lib/prototype';
+const STORAGE_KEY = isPrototype ? 'llr_prototype_v2' : 'po_workout_v2';
 
 /** Keys from the retired Week[] model — purged on load. */
 const LEGACY_KEYS = ['workout_weeks', 'current_week_index'];

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Exercise, SetResult, PerformedSession } from '@/types/workout';
+import { Exercise, SetResult, PerformedSession, LoadUnit } from '@/types/workout';
 import { SetLogger } from './SetLogger';
 import { EditExerciseDialog } from './EditExerciseDialog';
 import { ExerciseHistoryDialog } from './ExerciseHistoryDialog';
@@ -28,6 +28,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 
 interface ExerciseViewProps {
+  defaultUnit?: LoadUnit;
   exercise: Exercise;
   /** View-only journal mode (ingested history / past sealed sessions). */
   readOnly?: boolean;
@@ -46,6 +47,7 @@ interface ExerciseViewProps {
 
 export const ExerciseView: React.FC<ExerciseViewProps> = ({
   exercise,
+  defaultUnit = 'lb',
   readOnly = false,
   currentSessionId,
   performedRecords,
@@ -79,8 +81,8 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
 
   // The "last time" set shown as placeholders in the set logger.
   const lastSet = useMemo(
-    () => lastPerformance(exerciseHistory, exercise.targetLoad),
-    [exerciseHistory, exercise.targetLoad]
+    () => lastPerformance(exerciseHistory, exercise.targetLoad, exercise.measure ?? 'reps'),
+    [exerciseHistory, exercise.targetLoad, exercise.measure]
   );
 
 
@@ -139,6 +141,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              aria-label={`Options for ${exercise.name}`}
               variant="ghost"
               size="icon"
               className="h-8 w-8 text-gray-400 hover:text-gray-600"
@@ -172,6 +175,12 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
             {!readOnly && !isComplete && !isSkipped && (
               <>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => onUpdateExercise({ measure: exercise.measure === 'seconds' ? 'reps' : 'seconds' })}>
+                  Use {exercise.measure === 'seconds' ? 'reps' : 'seconds'}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onUpdateExercise({ unit: (exercise.unit ?? defaultUnit) === 'kg' ? 'lb' : 'kg' })}>
+                  Use {(exercise.unit ?? defaultUnit) === 'kg' ? 'lb' : 'kg'}
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setIsEditDialogOpen(true)}>
                   <Pencil className="w-4 h-4 mr-2" />
                   Modify
@@ -309,6 +318,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                 lastSet={lastSet}
                 readOnly={readOnly}
                 onAddSet={onAddSet}
+                defaultUnit={defaultUnit}
                 onUpdateSet={onUpdateSet}
                 onDeleteSet={onDeleteSet}
               />

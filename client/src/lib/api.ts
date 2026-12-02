@@ -8,6 +8,8 @@
 
 import type { ProgramEnvelope, PerformedSession } from '@/types/workout';
 
+import { isPrototype, prototypeProgram } from './prototype';
+
 const SECRET_KEY = 'app_secret';
 
 export class ApiError extends Error {
@@ -60,6 +62,13 @@ export async function apiRequest<T>(
   endpoint: string,
   options?: ApiRequestOptions
 ): Promise<T> {
+  if (isPrototype) {
+    if (endpoint === '/program') return structuredClone(prototypeProgram) as T;
+    if (endpoint === '/health') return { status: 'prototype' } as T;
+    // No fetch, writes, or fake delivery receipts in the static prototype.
+    if (endpoint === '/session') return { ok: false, committed: false, path: '' } as T;
+    throw new Error('No backend in this prototype.');
+  }
   const url = `/api${endpoint}`;
 
   const secret = getAppSecret();

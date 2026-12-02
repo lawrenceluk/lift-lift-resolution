@@ -139,7 +139,7 @@ export const EditExerciseDialog: React.FC<EditExerciseDialogProps> = ({
 
           <div className="grid grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="reps">Reps</Label>
+              <Label htmlFor="reps">{exercise.measure === 'seconds' ? 'Seconds' : 'Reps'}</Label>
               <Input
                 id="reps"
                 value={formData.reps}
