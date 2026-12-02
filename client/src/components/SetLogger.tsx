@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { SetResult, Exercise, SetMeasure, LoadUnit } from '@/types/workout';
+import React, { useState, useEffect, useRef } from 'react';
+import { SetResult, Exercise, LoadUnit } from '@/types/workout';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CheckCircle2, X, Check, CircleSlash2 } from 'lucide-react';
@@ -15,7 +15,7 @@ interface SetLoggerProps {
   /** View-only journal mode — render logged sets, no inputs. */
   readOnly?: boolean;
   onAddSet: (set: SetResult) => void;
-  onFormatChange?: (updates: Partial<Exercise>) => void;
+  defaultUnit?: LoadUnit;
   onUpdateSet: (setNumber: number, updates: Partial<SetResult>) => void;
   onDeleteSet: (setNumber: number) => void;
 }
@@ -25,12 +25,12 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
   lastSet,
   readOnly = false,
   onAddSet,
-  onFormatChange,
+  defaultUnit = 'lb',
   onUpdateSet,
   onDeleteSet,
 }) => {
   const measure = exercise.measure ?? 'reps';
-  const unit = exercise.unit ?? 'lb';
+  const unit = exercise.unit ?? defaultUnit;
   const [newSetData, setNewSetData] = useState<{
     reps: string;
     weight: string;
@@ -52,6 +52,22 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
   });
 
   const [isCompleted, setIsCompleted] = useState(false);
+  const previousFormat = useRef({ measure, unit });
+  // The rare menu override changes the draft only, never logged facts.
+  useEffect(() => {
+    const previous = previousFormat.current;
+    previousFormat.current = { measure, unit };
+    const updateDraft = (draft: typeof newSetData) => ({
+      ...draft,
+      reps: previous.measure === measure ? draft.reps : '',
+      weight: previous.unit !== unit && draft.weight.trim() && Number.isFinite(Number(draft.weight))
+        ? String(convertWeight(Number(draft.weight), previous.unit, unit)) : draft.weight,
+    });
+    if (previous.measure !== measure || previous.unit !== unit) {
+      setNewSetData(updateDraft);
+      setPlaceholderData(updateDraft);
+    }
+  }, [measure, unit]);
 
   // The store clones sets when updating format defaults. Only a content change
   // should hydrate inputs; a reference change would erase an in-progress draft.
@@ -159,22 +175,6 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
     onAddSet(newSet);
   };
 
-  const changeMeasure = (next: SetMeasure) => {
-    if (next === measure) return;
-    // A count is not a duration. Never reinterpret a typed or historical count.
-    setNewSetData(d => ({ ...d, reps: '' }));
-    setPlaceholderData(d => ({ ...d, reps: '' }));
-    onFormatChange?.({ measure: next });
-  };
-  const changeUnit = (next: LoadUnit) => {
-    if (next === unit) return;
-    const converted = (value: string) => value.trim() && Number.isFinite(Number(value))
-      ? String(convertWeight(Number(value), unit, next)) : value;
-    setNewSetData(d => ({ ...d, weight: converted(d.weight) }));
-    setPlaceholderData(d => ({ ...d, weight: converted(d.weight) }));
-    onFormatChange?.({ unit: next });
-  };
-
   const targetReps = exercise.measure === 'seconds'
     ? /s(?:ec(?:ond)?s?)?\b/i.test(exercise.reps) ? exercise.reps : `${exercise.reps} seconds`
     : exercise.reps.includes('-')
@@ -264,14 +264,6 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
               Skip
             </button>
           </div>
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <div role="group" aria-label="Set type" className="inline-flex rounded-lg bg-gray-200 p-1">
-              {(['reps', 'seconds'] as const).map(value => <button key={value} type="button" disabled={isCompleted} aria-pressed={measure === value} onClick={() => changeMeasure(value)} className={`min-h-11 px-3 rounded-md text-sm ${measure === value ? 'bg-white shadow-sm font-semibold' : 'text-gray-600'}`}>{value === 'reps' ? 'Reps' : 'Seconds'}</button>)}
-            </div>
-            <div role="group" aria-label="Weight unit" className="inline-flex rounded-lg bg-gray-200 p-1">
-              {(['lb', 'kg'] as const).map(value => <button key={value} type="button" disabled={isCompleted} aria-pressed={unit === value} onClick={() => changeUnit(value)} className={`min-h-11 min-w-11 rounded-md text-sm ${unit === value ? 'bg-white shadow-sm font-semibold' : 'text-gray-600'}`}>{value}</button>)}
-            </div>
-          </div>
           <div className="grid grid-cols-3 gap-2 mb-3">
             <div>
               <label className="text-xs text-gray-600 block mb-1">{measure === 'seconds' ? 'Seconds' : 'Reps'}</label>
@@ -294,7 +286,7 @@ export const SetLogger: React.FC<SetLoggerProps> = ({
               />
             </div>
             <div>
-              <label className="text-xs text-gray-600 block mb-1">Weight</label>
+              <label className="text-xs text-gray-600 block mb-1">Weight ({unit})</label>
               <Input
                 type="number"
                 inputMode="decimal"

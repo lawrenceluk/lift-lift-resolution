@@ -222,6 +222,7 @@ export const WorkoutTrackerApp = (): JSX.Element => {
     return (
       <SessionView
         session={session}
+        defaultUnit={program?.defaults?.unit ?? 'lb'}
         status={status}
         editable={editable}
         performedRecords={performedRecords}

@@ -8,7 +8,7 @@ const context = await browser.newContext({viewport:{width:390,height:844},isMobi
 const page = await context.newPage();
 const backend = [];
 page.on('request', r => { if(new URL(r.url()).pathname.startsWith('/api/')) backend.push(r.url()); });
-const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('llr_prototype_v1')));
+const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('llr_prototype_v2')));
 const sets = async () => (await state()).local['prototype-workout'].record.exercises[0].sets;
 mkdirSync('artifacts', {recursive:true});
 try {
@@ -18,39 +18,44 @@ try {
   await card.getByLabel('Seconds',{exact:true}).fill('30');
   await card.getByLabel('Weight',{exact:true}).fill('50');
   await card.getByLabel('RIR',{exact:true}).fill('3');
-  await card.getByRole('button',{name:'kg',exact:true}).click();
-  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'22.68');
+  await card.getByRole('button',{name:'Options for Suitcase Hold'}).click();
+  await page.getByRole('menuitem',{name:'Use lb',exact:true}).click();
+  await page.waitForFunction(() => document.querySelector('input[aria-label="Weight"]').value === '110.23');
+  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'110.23');
   assert.equal(await card.getByLabel('Seconds',{exact:true}).inputValue(),'30');
   assert.equal(await card.getByLabel('RIR',{exact:true}).inputValue(),'3');
   await card.scrollIntoViewIfNeeded();
-  await page.screenshot({path:'artifacts/02-kg-switch.png'});
+  await page.screenshot({path:'artifacts/02-unit-override.png'});
   await card.getByRole('button',{name:'Finish Set',exact:true}).click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v1')).local['prototype-workout'].record.exercises[0].sets.length === 1);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v2')).local['prototype-workout']?.record.exercises[0].sets.length === 1);
   assert.equal((await sets())[0].seconds,30); assert.equal((await sets())[0].reps,0);
-  assert.equal((await sets())[0].unit,'kg'); assert.equal((await sets())[0].weight,22.68);
+  assert.equal((await sets())[0].unit,'lb'); assert.equal((await sets())[0].weight,110.23);
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  await page.screenshot({path:'artifacts/01-timed-set.png'});
   await page.waitForTimeout(800);
   await card.getByLabel('Weight',{exact:true}).fill('25');
-  await card.getByRole('button',{name:'lb',exact:true}).click();
-  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'55.12');
+  await card.getByRole('button',{name:'Options for Suitcase Hold'}).click();
+  await page.getByRole('menuitem',{name:'Use kg',exact:true}).click();
+  await page.waitForFunction(() => document.querySelector('input[aria-label="Weight"]').value === '11.34');
+  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'11.34');
   const before=JSON.stringify(await sets());
-  await card.getByRole('button',{name:'Reps',exact:true}).click();
+  await card.getByRole('button',{name:'Options for Suitcase Hold'}).click();
+  await page.getByRole('menuitem',{name:'Use reps',exact:true}).click();
   assert.equal(await card.getByLabel('Reps',{exact:true}).inputValue(),'');
-  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'55.12');
+  await page.waitForFunction(() => document.querySelector('input[aria-label="Weight"]').value === '11.34');
+  assert.equal(await card.getByLabel('Weight',{exact:true}).inputValue(),'11.34');
   assert.equal(JSON.stringify(await sets()),before);
   await card.getByLabel('Reps',{exact:true}).fill('12.5');
   assert.equal(await card.getByRole('button',{name:'Finish Set',exact:true}).isDisabled(),true);
   await card.getByLabel('Reps',{exact:true}).fill('12');
   await card.getByRole('button',{name:'Finish Set',exact:true}).click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v1')).local['prototype-workout'].record.exercises[0].sets.length === 2);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v2')).local['prototype-workout']?.record.exercises[0].sets.length === 2);
   assert.equal((await sets())[1].measure,'reps'); assert.equal((await sets())[1].reps,12);
   assert.equal((await sets())[0].seconds,30);
   await page.reload();
   await card.getByLabel('Reps',{exact:true}).waitFor();
-  assert.equal(await card.getByRole('button',{name:'lb',exact:true}).getAttribute('aria-pressed'),'true');
-  assert.equal((await sets())[0].unit,'kg');
+  await card.getByText('Weight (kg)',{exact:true}).waitFor();
+  assert.equal((await sets())[0].unit,'lb');
   await page.goto(`${base}/prototype-old`);
   await page.getByRole('heading',{name:'Goblet Squat',exact:true}).waitFor();
   // Completed historical cards are collapsed, as on main.
@@ -61,16 +66,28 @@ try {
   assert.equal(await page.getByRole('group',{name:'Set type'}).count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
   assert.deepEqual(backend,[],'Static prototype contacted a backend');
-  // Tap count: same numeric entry + Finish Set; manual change adds exactly one tap.
+  // Primary path: plan-authored seconds and plan-default kg, no override taps.
   await page.getByRole('button',{name:'Reset demo'}).click();
   await card.getByLabel('Seconds',{exact:true}).waitFor();
-  await card.getByRole('button',{name:'Reps',exact:true}).click();
+  await card.getByText('Weight (kg)',{exact:true}).waitFor();
+  const squat = page.getByRole('heading',{name:'Goblet Squat',exact:true}).locator('xpath=ancestor::div[contains(@class,"rounded-md")][1]');
+  await squat.getByText('Weight (lb)',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('group',{name:'Set type'}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'Seconds',exact:true}).count(),0);
   let taps=0;
-  await card.getByRole('button',{name:'Seconds',exact:true}).click(); taps++;
   await card.getByLabel('Seconds',{exact:true}).click(); taps++;
   await page.keyboard.type('30');
+  await card.getByLabel('Weight',{exact:true}).fill('20');
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({path:'artifacts/01-plan-timed.png'});
+  // Escape hatch is the same menu as Modify/Skip; two taps, no new screen.
+  await card.getByRole('button',{name:'Options for Suitcase Hold'}).click();
+  await page.getByRole('menuitem',{name:'Use reps',exact:true}).waitFor();
+  await page.waitForTimeout(200);
+  await page.screenshot({path:'artifacts/04-escape-hatch.png'});
+  await page.keyboard.press('Escape');
   await card.getByRole('button',{name:'Finish Set',exact:true}).click(); taps++;
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v1')).local['prototype-workout'].record.exercises[0].sets.length === 1);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v2')).local['prototype-workout']?.record.exercises[0].sets.length === 1);
   const thumb = page.locator('[data-swipe-thumb]').first();
   await thumb.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
@@ -80,10 +97,10 @@ try {
   await page.mouse.down();
   await page.mouse.move(380, box.y + box.height / 2, {steps:12});
   await page.mouse.up();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v1')).local['prototype-workout'].record.sealed);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('llr_prototype_v2')).local['prototype-workout'].record.sealed);
   assert.equal((await state()).local['prototype-workout'].delivery,'saved');
   assert.equal(await page.evaluate(() => localStorage.getItem('po_workout_v2')),null);
   assert.deepEqual(backend,[], 'Seal/delivery made a network request');
-  assert.equal(taps,3); // current reps path: focus value + Finish Set = 2 (same number keys).
-  console.log('PASS: draft conversion, per-set facts, mixed measures, reload, legacy log, no API requests, no mobile overflow; manual timed path 3 taps vs 2 (+1), prescribed timed path +0.');
+  assert.equal(taps,2); // same focus + Finish path as main; weight entry is identical too.
+  console.log('PASS: draft conversion, per-set facts, mixed measures, reload, legacy log, no API requests, no mobile overflow; plan-timed normal path +0; rare override 2 taps via existing menu.');
 } finally { await browser.close(); }

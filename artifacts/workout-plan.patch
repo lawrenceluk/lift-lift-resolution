@@ -1,0 +1,20 @@
+--- a/skills/workout-plan.md
++++ b/skills/workout-plan.md
+@@ -78,6 +78,17 @@
+ 
+ A set's `weight` is **total** weight (both implements summed) — for dumbbell movements `weight: 80` = 40/hand. See profile §Weight notation; the frontend stores the raw number Lawrence enters, the brain owns the interpretation.
+ 
++
++### Set measure and load units (LLR contract)
++
++- Author each exercise with explicit `measure: "reps" | "seconds"`. Use seconds for a timed hold; keep target text in `reps` (for example `"30s/side"`). Do not ask Lawrence to select the format while logging.
++- Emit `defaults: { "unit": "lb" }` at program-envelope level from the user's known load-unit preference (lb when unspecified). Emit exercise `unit: "lb" | "kg"` only when that movement overrides the plan. An exercise override takes precedence over the plan, then lb fallback. A changed effective prescription or default must receive a fresh session ID; carry unchanged prescriptions forward only if effective units remain unchanged.
++- A logged set is self-describing: `measure`, `unit`, `weight`, and either `reps` or `seconds`. Timed sets include `reps: 0` for compatibility; this is not a failed rep set. New frontend writes also include consistent legacy `weightUnit: "lbs" | "kg"`.
++- For old actuals, absent `measure` means reps; read unit from set `unit`, then legacy `weightUnit`, then lb. Never infer old actuals from current exercise or plan defaults, exercise names, or target prose. Preserve their original values and labels in history.
++- Ingest timed actuals using `seconds`; exclude them from rep totals, rep-volume, and the rep-based progression engine below. Evaluate duration/load separately against the prescribed hold. Ignore skipped/uncompleted sets. Compare weights only after explicit conversion into a common unit; never sum raw lb and kg.
++- Treat the exercise-menu override as a session-local deviation. Preserve every set's measure/unit on ingestion and use the override as coaching context, not a silent change to the user's global preference. Total-weight (both implements summed) semantics stay unchanged.
++- Only emit reps/seconds and lb/kg until both sides support other formats. Distance is a future measure; bodyweight-added/assisted are future load kinds, not negative weights or new mass units.
++
+ ### Absolute IDs (spec D4)
+ 
+ - Mint at generation: `s-<YYYY-MM-DD>-<slug>` (generation date + slugified session name; append `-2`, `-3`… if that ID was ever published before). Exercise IDs: `<sessionId>-e<n>`.

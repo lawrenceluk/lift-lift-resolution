@@ -81,6 +81,8 @@ export interface ProgramBlock {
 
 /** The program envelope the brain writes (program.json). */
 export interface ProgramEnvelope {
+  /** Brain-authored user/plan preference; exercises may override. */
+  defaults?: { unit?: LoadUnit };
   schema: number; // 2
   generation: number; // monotonic — all freshness behavior keys off this
   generatedAt: string;

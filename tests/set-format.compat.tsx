@@ -38,6 +38,13 @@ try {
     assert.equal(totalVolume(exercise.sets), expected, 'Historical volume changed');
   }
   assert.equal(JSON.stringify(roundTrip), before, 'Round trip mutated logs');
+  const sampleExercise = { ...prototypeProgram.queue[0].exercises[0], unit: undefined };
+  const inputMarkup = (defaultUnit?: 'lb' | 'kg', unit?: 'lb' | 'kg') => renderToStaticMarkup(<SetLogger exercise={{ ...sampleExercise, unit }} defaultUnit={defaultUnit} onAddSet={noop} onUpdateSet={noop} onDeleteSet={noop} />);
+  // React inserts comment boundaries between text chunks; compare the visible text.
+  const text = (html: string) => html.replace(/<[^>]*>/g, '');
+  assert.match(text(inputMarkup('kg')), /Weight \(kg\)/);
+  assert.match(text(inputMarkup('kg', 'lb')), /Weight \(lb\)/);
+  assert.match(text(inputMarkup()), /Weight \(lb\)/);
   assert.equal(measureOf({ reps: 30 } as any), 'reps');
   assert.equal(unitOf({ weightUnit: 'kg' } as any), 'kg');
   assert.equal(convertWeight(100, 'lb', 'kg'), 45.36);
