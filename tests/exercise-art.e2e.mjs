@@ -61,21 +61,36 @@ try {
         const card = page.locator('h3', { hasText: UNKNOWN }).locator('xpath=ancestor::div[contains(@class,"rounded")][1]');
         check(await card.locator('[data-testid="exercise-slideshow"]').count() === 0, 'unknown exercise rendered art');
       }
-      // Swipe the first slideshow left like a thumb and expect "Middle".
+      // Swipe the first slideshow left with a real touch (CDP touch events, as
+      // a thumb on a phone would) and expect "Middle" without leaving the page.
       const show = shows.first();
       await show.scrollIntoViewIfNeeded();
       if (shots) { mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `${s.id}-start.png`) }); }
-      const box = await show.locator('[aria-roledescription="carousel"]').boundingBox();
-      const y = box.y + box.height / 2;
-      await page.mouse.move(box.x + box.width * 0.8, y);
-      await page.mouse.down();
-      for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + box.width * (0.8 - 0.06 * i), y);
-      await page.mouse.up();
-      await page.waitForTimeout(700);
+      const cdp = await context.newCDPSession(page);
+      const touchDrag = async (x0, y0, x1, y1) => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] });
+        for (let i = 1; i <= 12; i++) {
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / 12, y: y0 + (y1 - y0) * i / 12 }] });
+          await page.waitForTimeout(16);
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(700);
+      };
+      const url = page.url();
+      let box = await show.locator('[aria-roledescription="carousel"]').boundingBox();
+      await touchDrag(box.x + box.width * 0.85, box.y + box.height / 2, box.x + box.width * 0.15, box.y + box.height / 2);
       const caption = await show.locator('span').last().textContent();
-      check(caption === 'Middle', `${s.id}: after swipe caption is "${caption}"`);
+      check(caption === 'Middle', `${s.id}: after touch swipe caption is "${caption}"`);
+      check(page.url() === url, `${s.id}: swipe navigated away (${page.url()})`);
       if (shots) await page.screenshot({ path: path.join(shots, `${s.id}-swiped.png`) });
-      results.push(['PASS', `${s.id}: ${expected} slideshows, swipe → Middle`]);
+      // A vertical drag starting on the panel must still scroll the page.
+      box = await show.locator('[aria-roledescription="carousel"]').boundingBox();
+      const before = await page.evaluate(() => window.scrollY);
+      await touchDrag(box.x + box.width / 2, box.y + box.height * 0.8, box.x + box.width / 2, box.y + box.height * 0.1);
+      const after = await page.evaluate(() => window.scrollY);
+      check(after > before + 20, `${s.id}: vertical drag on the panel did not scroll (${before} → ${after})`);
+      check(await show.locator('span').last().textContent() === 'Middle', `${s.id}: vertical drag changed the slide`);
+      results.push(['PASS', `${s.id}: ${expected} slideshows, touch swipe → Middle, vertical drag scrolls`]);
     } catch (err) {
       results.push(['FAIL', s.id, err.message.split('\n')[0]]);
     }

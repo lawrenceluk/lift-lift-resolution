@@ -73,7 +73,7 @@ The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Mi
 - **Frames** `client/public/exercise-art/<key>/<n>.png` (480×400, cream `#FFF8EB` matching the panel), served as static files outside the `/api` secret gate. One set per unique movement, reused by every session and generation.
 - **Matching** (`shared/exerciseArt.ts`): `normalizeExerciseName` lowercases, drops parentheticals (`Lateral Raise (cable or DB)` → `lateral raise`), drops apostrophes/`°`, collapses other non-alphanumerics to one space; then exact lookup against key (dashes as spaces), label, and aliases. No fuzzy matching — a name that doesn't match gets no art rather than the wrong art. Variant names that need different art get their own key (e.g. `cable-lateral-raise` vs `lateral-raise`, `calf-raise` vs `calf-tib-raise`).
 - **Pipeline (on demand, when the brain introduces a new movement):**
-  1. `npx tsx exercise-art/missing.ts <path-to>/point-one/workout/program.json` lists unmatched names (`queue` lines exit 1; `history` lines are informational).
+  1. `git pull --rebase` in this repo first (a stale checkout reports false misses), then `npx tsx exercise-art/missing.ts <path-to>/point-one/workout/program.json` lists unmatched names (`queue` lines exit 1; `history` lines are informational).
   2. If an existing key fits, add the name to that entry's `aliases` in `exercise-art/specs.json`. Otherwise add `{ key, label, aliases, desc }` — `desc` is the form brief (equipment, view, start/middle/end positions).
   3. `exercise-art/gen.sh <key>…` (parallel via `PAR`, default 3) generates a 2×2 sheet per key with Codex CLI's built-in image generation, always conditioned on `exercise-art/avatar-ref.png`. Codex is signed in with his ChatGPT plan (no API key), so generation has no per-image cost — the same route the PT illustrations used. Sheets land in `exercise-art/sheets/` (gitignored).
   4. **Look at every sheet** before composing: correct equipment, sane anatomy, gym exercises not on the floor, start/middle/end actually differ. Regenerate (re-run `gen.sh <key>`, tightening `desc`) if not.
@@ -123,4 +123,4 @@ Stale Supabase/OpenRouter vars from the old app are now ignored; remove them if 
 ## Don't
 
 - Push this branch to `main` until it's been used and trusted.
-- Add an in-frontend coach/library/generation — those live in the Point One brain by design (thin-limb).
+- Add an in-frontend coach/library/generation — those live in the Point One brain by design (thin-limb). (Exception: the static exercise-art library above — it is presentation only, keyed by name, and never changes what is prescribed.)
