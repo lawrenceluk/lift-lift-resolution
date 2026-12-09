@@ -103,6 +103,11 @@ export async function fetchProgram(): Promise<ProgramEnvelope> {
   return apiRequest<ProgramEnvelope>('/program');
 }
 
+/** Read path: the PT home-exercise sheet (markdown) the /pt page renders. */
+export async function fetchPtProgram(): Promise<{ markdown: string }> {
+  return apiRequest<{ markdown: string }>('/pt');
+}
+
 /** Backend response shape for a committed session. */
 export interface PostSessionResult {
   ok: boolean;

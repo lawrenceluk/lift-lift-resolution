@@ -119,7 +119,7 @@ export const WorkoutTrackerApp = (): JSX.Element => {
   const [matchSession, sessionParams] = useRoute('/:sessionId');
 
   // Leaving a session is the moment a held generation can apply.
-  const onSession = matchSession && sessionParams?.sessionId !== 'how-it-works';
+  const onSession = matchSession && !['how-it-works', 'pt'].includes(sessionParams?.sessionId ?? '');
   const wasOnSession = useRef(onSession);
   useEffect(() => {
     if (wasOnSession.current && !onSession) void syncNow();
@@ -189,7 +189,7 @@ export const WorkoutTrackerApp = (): JSX.Element => {
   const body = ((): JSX.Element => {
   // ----- session route -------------------------------------------------------
 
-  if (matchSession && sessionParams?.sessionId && sessionParams.sessionId !== 'how-it-works') {
+  if (matchSession && sessionParams?.sessionId && !['how-it-works', 'pt'].includes(sessionParams.sessionId)) {
     const id = sessionParams.sessionId;
     const found = getSession(id);
 

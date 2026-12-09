@@ -16,7 +16,7 @@ npm run dev
 
 ## The git seam (how it talks to Point One)
 
-Canonical data is **JSON in the Point One git repo**. Two endpoints (`server/routes.ts` + `server/lib/point-one-store.ts`):
+Canonical data is **JSON in the Point One git repo**. Two endpoints, plus a read-only `GET /api/pt` for the PT sheet (`server/routes.ts` + `server/lib/point-one-store.ts`):
 
 - `GET /api/program` → reads `point-one/workout/program.json` (the current "program on tap" — themed sessions to pull from).
 - `POST /api/session` → writes the hydrated session to `point-one/workout/log/<YYYY-MM-DD>-<slug>.json` and `git commit`s that one file. **Append-only** — never overwrites the program or another session.
@@ -48,6 +48,8 @@ A single JSON object (the `Week[]` array shape is retired):
 `PerformedSession`: the prescription fields plus `performedDate`, `startedAt?`, `departedAt?`, `sealed?` (`"departure" | "auto" | "chat"`), `note?`, and `exercises[].sets` filled with what was logged.
 
 **Session notes format.** `PrescribedSession.notes` renders collapsed by default (title + first line as teaser; tap to expand, open state kept per session in `localStorage` key `llr_notes_open:<sessionId>`). Expanded: blank lines split sections, a line that is only `**Label**` is a heading, `- ` lines are bullets, inline `**bold**` is bold; all as text nodes, no HTML. Plain one-paragraph notes still work (teaser = first sentence). Brain side: `skills/workout-plan.md` § Session notes format.
+
+**Warm-up links.** A `warmup` line may contain in-app links written `[label](/path)`; only app-relative targets (starting with `/`) render as links, anything else stays literal text. `/pt` is the PT page: it renders `point-one/workout/pt-home-program.md`, read through `GET /api/pt` (gated like `/api/program`; the store reads it from the same repo/branch as the program). PT warm-up lines link there, e.g. `[PT wall slides](/pt) 2×10, 5 s holds`. Links work only in `warmup`, not in `notes`.
 
 ### The rules both sides hold
 

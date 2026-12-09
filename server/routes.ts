@@ -52,6 +52,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // GET /api/pt — the PT home-exercise sheet (markdown), for the /pt page that
+  // warm-up links point at. Read-only; gated like the program (personal data).
+  app.get("/api/pt", async (_req, res) => {
+    try {
+      const markdown = await pointOneStore.readPtProgram();
+      res.json({ markdown });
+    } catch (err) {
+      res.status(404).json({ message: (err as Error).message });
+    }
+  });
+
   // POST /api/session — append a performed session (actuals). Append-only:
   // writes one file per session, commits only that file, never the program.
   app.post("/api/session", async (req, res) => {

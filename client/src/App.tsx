@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 
 import { WorkoutTrackerApp } from "@/pages/WorkoutTrackerApp";
 import { HowItWorks } from "@/pages/HowItWorks";
+import { PtProgram } from "@/pages/PtProgram";
 import { WorkoutTimer } from "@/components/WorkoutTimer";
 import { WorkoutProgramProvider } from "@/contexts/WorkoutProgramContext";
 import { WorkoutTimerProvider } from "@/contexts/WorkoutTimerContext";
@@ -18,6 +19,8 @@ function Router() {
       {/* Add pages below */}
       <Route path="/" component={WorkoutTrackerApp} />
       <Route path="/how-it-works" component={HowItWorks} />
+      {/* PT sheet (pt-home-program.md); warm-up lines link here with [label](/pt) */}
+      <Route path="/pt" component={PtProgram} />
       {/* Absolute session IDs (s-<date>-<slug>) — opaque tokens, no positional routing */}
       <Route path="/:sessionId" component={WorkoutTrackerApp} />
       {/* Fallback to 404 */}

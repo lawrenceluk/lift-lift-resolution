@@ -23,6 +23,31 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
+import { Link } from 'wouter';
+
+/**
+ * Warm-up lines are plain text plus optional in-app links written as
+ * `[label](/path)` (e.g. `[PT wall slides](/pt)` → the PT page). Only
+ * app-relative targets become links; anything else stays literal text.
+ */
+function renderWarmupItem(item: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(item))) {
+    if (m.index > last) out.push(item.slice(last, m.index));
+    out.push(
+      <Link key={k++} href={m[2]} className="text-blue-700 underline underline-offset-2">
+        {m[1]}
+      </Link>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < item.length) out.push(item.slice(last));
+  return out;
+}
 
 interface SessionViewProps {
   session: PrescribedSession | PerformedSession;
@@ -238,7 +263,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
             <ul className="space-y-1">
               {session.warmup.map((item, index) => (
                 <li key={index} className="text-sm text-gray-800">
-                  • {item}
+                  • {renderWarmupItem(item)}
                 </li>
               ))}
             </ul>

@@ -17,6 +17,8 @@ const execFileAsync = promisify(execFile);
 export interface PointOneStore {
   /** Read + parse the program (the plan) the brain wrote. */
   readProgram(): Promise<unknown>;
+  /** Read the PT home-exercise sheet (markdown) the brain keeps next to the program. */
+  readPtProgram(): Promise<string>;
   /** Append a performed session (actuals). Returns the written path + whether it committed. */
   writeSession(session: unknown): Promise<{ path: string; committed: boolean }>;
 }
@@ -25,6 +27,9 @@ const DEFAULT_REPO = "/Users/law/Documents/Claude Cowork/Point One";
 
 /** Path of the program file, relative to the repo root. */
 const PROGRAM_REL = path.join("point-one", "workout", "program.json");
+/** PT home-exercise sheet, relative to the repo root (read-only for the frontend). */
+const PT_FILE = "pt-home-program.md";
+const PT_REL = path.join("point-one", "workout", PT_FILE);
 /** Directory actuals are written into, relative to the repo root. */
 const LOG_REL = path.join("point-one", "workout", "log");
 
@@ -136,6 +141,15 @@ export class LocalGitPointOneStore implements PointOneStore {
       throw new Error(
         `Program file at ${programPath} is not valid JSON: ${(err as Error).message}`,
       );
+    }
+  }
+
+  async readPtProgram(): Promise<string> {
+    const ptPath = path.join(this.repo, PT_REL);
+    try {
+      return await readFile(ptPath, "utf8");
+    } catch {
+      throw new Error(`PT sheet not found at ${ptPath}.`);
     }
   }
 
@@ -278,6 +292,24 @@ export class GitHubApiPointOneStore implements PointOneStore {
         `Program file ${programPath} in ${this.repo}@${this.branch} is not valid JSON: ${(err as Error).message}`,
       );
     }
+  }
+
+  async readPtProgram(): Promise<string> {
+    const ptPath = `${this.workoutPath}/${PT_FILE}`;
+    const url = `${this.apiBase}/repos/${this.repo}/contents/${ptPath}?ref=${encodeURIComponent(
+      this.branch,
+    )}`;
+    const res = await fetch(url, { headers: this.headers() });
+    if (!res.ok) {
+      throw new Error(
+        `GitHub GET contents for ${ptPath} failed: ${res.status} ${res.statusText}.`,
+      );
+    }
+    const body = (await res.json()) as { content?: string };
+    if (typeof body.content !== "string") {
+      throw new Error(`GitHub GET contents for ${ptPath} returned no content.`);
+    }
+    return Buffer.from(body.content, "base64").toString("utf8");
   }
 
   async writeSession(
