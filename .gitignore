@@ -230,3 +230,6 @@ sessions/
 
 # Uploads
 uploads/
+# Exercise art pipeline scratch (raw sheets, venv, generation logs)
+exercise-art/sheets/
+exercise-art/.venv/

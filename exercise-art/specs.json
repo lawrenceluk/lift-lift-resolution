@@ -1,0 +1,432 @@
+[
+  {
+    "key": "back-squat",
+    "label": "Back Squat",
+    "aliases": [
+      "Barbell Back Squat"
+    ],
+    "desc": "Barbell back squat in a squat rack, STRICT SIDE PROFILE facing right so the bar sits visibly on the BACK of the shoulders (upper traps), behind the neck, hands gripping the bar just outside the shoulders. START: standing tall with the bar on his upper back. MIDDLE: halfway down, hips pushed back, knees bent and tracking forward over toes, chest up, torso leaning slightly forward. END (bottom): thighs about parallel to the floor, heels flat, neutral back, bar still on upper back."
+  },
+  {
+    "key": "barbell-rdl",
+    "label": "Barbell RDL",
+    "aliases": [
+      "Romanian Deadlift",
+      "Barbell Romanian Deadlift",
+      "RDL"
+    ],
+    "desc": "Barbell Romanian deadlift, STRICT SIDE PROFILE facing right, loaded barbell with plates held in both hands with straight arms, overhand grip. START: standing tall, bar against the thighs. MIDDLE: hips hinged back, soft knees, flat back, bar sliding down the thighs to the knees. END: bar just below the knees at mid-shin, torso about 45-60 degrees forward, back flat and neutral, hips far back, shins nearly vertical. Bar stays close to the legs the whole time."
+  },
+  {
+    "key": "flat-barbell-bench-press",
+    "label": "Flat Barbell Bench Press",
+    "aliases": [
+      "Bench Press",
+      "Barbell Bench Press",
+      "Flat Barbell / Neutral-Grip DB Press"
+    ],
+    "desc": "Flat barbell bench press, side view: lying face-up on a flat bench, feet flat on the floor, loaded barbell held above the chest with an overhand grip, bench in a rack with uprights. START: arms straight, bar above the shoulders. MIDDLE: bar lowering, elbows bending at about 45 degrees from the torso. END: bar touching the lower chest, elbows below the bench line. Head on the bench, back on the bench."
+  },
+  {
+    "key": "seated-cable-row",
+    "label": "Seated Cable Row",
+    "aliases": [
+      "Low Row",
+      "Low Row (plate-loaded or cable)",
+      "Seated Row",
+      "Cable Row",
+      "Seated Cable Row"
+    ],
+    "desc": "Seated cable low row, STRICT SIDE PROFILE: sitting on the low row bench, feet braced on the foot platform with knees slightly bent, both hands on a V-handle attached to a cable from a low pulley in front of him (cable runs horizontally to a weight-stack machine). START: arms straight forward, torso upright, shoulders reaching slightly forward. MIDDLE: pulling, elbows bending back. END: handle touching the lower ribs/belly, elbows behind the torso, chest up, shoulder blades squeezed, torso upright (not leaning back)."
+  },
+  {
+    "key": "lat-pulldown",
+    "label": "Lat Pulldown",
+    "aliases": [
+      "Neutral-Grip Lat Pulldown",
+      "Lat Pulldown",
+      "Pulldown"
+    ],
+    "desc": "Neutral-grip lat pulldown at a lat pulldown machine, SIDE/three-quarter view: seated, thighs locked under the knee pads, hands on a neutral (palms facing each other) parallel-grip handle attached to a cable from a high pulley above. START: arms extended overhead holding the handle. MIDDLE: pulling down, elbows bending down and back, handle at forehead height. END: handle at the upper chest, elbows down at the sides, chest up, slight lean back."
+  },
+  {
+    "key": "single-leg-db-rdl",
+    "label": "Single-Leg DB RDL",
+    "aliases": [
+      "Single-Leg Dumbbell RDL",
+      "Single Leg RDL",
+      "Single-Leg Romanian Deadlift"
+    ],
+    "desc": "Single-leg dumbbell Romanian deadlift, STRICT SIDE PROFILE: standing on the LEFT leg with a soft knee, ONE dumbbell in the RIGHT hand (opposite hand to the standing leg), free left hand lightly touching a rack upright for balance. START: standing tall on one leg, dumbbell at the thigh. MIDDLE: hinging at the hip, torso tilting forward while the right leg extends straight back. END: torso and back leg form a straight line nearly parallel to the floor (a T shape), hips square, dumbbell hanging straight down below the shoulder near the shin, flat back."
+  },
+  {
+    "key": "lateral-raise",
+    "label": "Lateral Raise",
+    "aliases": [
+      "Lateral Raise (cable or DB)",
+      "DB Lateral Raise",
+      "Dumbbell Lateral Raise",
+      "Side Raise"
+    ],
+    "desc": "Standing dumbbell lateral raise, FRONT VIEW: standing tall, one light dumbbell in each hand. START: arms by the sides, dumbbells at the outer thighs. MIDDLE: arms raised out to the sides about 45 degrees, elbows very slightly bent. END: arms out to the sides at shoulder height (horizontal, forming a T), not higher, palms facing down."
+  },
+  {
+    "key": "cable-woodchop",
+    "label": "Standing Cable Woodchop",
+    "aliases": [
+      "Standing Woodchop (cable or DB, high-to-low)",
+      "Standing Cable Woodchop (high-to-low)",
+      "Woodchop",
+      "Cable Woodchop"
+    ],
+    "desc": "Standing high-to-low cable woodchop, FRONT three-quarter view: standing sideways to a tall cable tower, cable attached HIGH on the tower, both hands holding a single D-handle with arms long. START: hands high above and outside the shoulder nearest the tower, torso turned toward the tower. MIDDLE: hands pulling diagonally down across the body at chest height, hips and torso rotating. END: hands down by the opposite hip (away from the tower), arms still long, torso rotated away, back foot pivoted. Cable is a straight taut line from the high pulley to the handle."
+  },
+  {
+    "key": "lateral-lunge",
+    "label": "Lateral Lunge",
+    "aliases": [
+      "Lateral Lunge (goblet DB)",
+      "Goblet Lateral Lunge",
+      "Side Lunge"
+    ],
+    "desc": "Goblet lateral lunge, FRONT VIEW: holding one dumbbell vertically at the chest with both hands (goblet hold). START: standing tall, feet together. MIDDLE: a wide step out to the side. END: sitting the hips back into the stepping leg, that knee bent over the toes, the other leg straight with foot flat, chest up, dumbbell still at the chest."
+  },
+  {
+    "key": "seated-db-shoulder-press",
+    "label": "Seated DB Shoulder Press",
+    "aliases": [
+      "Seated DB Shoulder Press (neutral grip)",
+      "Seated Dumbbell Shoulder Press",
+      "DB Shoulder Press",
+      "Shoulder Press"
+    ],
+    "desc": "Seated dumbbell shoulder press with neutral grip (palms facing each other), FRONT three-quarter view: sitting upright on a bench with an upright back support, feet flat, one dumbbell in each hand. START: dumbbells at shoulder height, elbows just below the shoulders and in front, palms facing in. MIDDLE: pressing up, arms half extended. END: arms extended overhead, dumbbells above the shoulders, palms still facing each other, back against the pad."
+  },
+  {
+    "key": "straight-arm-pulldown",
+    "label": "Straight-Arm Pulldown",
+    "aliases": [
+      "Straight-Arm Pulldown or DB Pullover",
+      "Straight-Arm Cable Pulldown",
+      "Straight Arm Pulldown"
+    ],
+    "desc": "Standing straight-arm cable pulldown, STRICT SIDE PROFILE: standing facing a high cable pulley, slight forward hip hinge, holding a short straight bar attached to the high cable with both hands, arms straight with only a soft elbow bend. START: arms straight up and forward at about eye-to-forehead height, cable taut. MIDDLE: arms sweeping down in an arc, still straight, bar at chest height. END: bar pressed down to the thighs, arms straight, lats squeezed, torso still slightly hinged."
+  },
+  {
+    "key": "farmer-carry",
+    "label": "Farmer Carry + Shrug",
+    "aliases": [
+      "Farmer Carry + Shrug",
+      "Farmer Carry",
+      "Farmers Walk",
+      "Farmer's Carry"
+    ],
+    "desc": "Farmer carry then dumbbell shrug, SIDE view walking right: one heavy dumbbell in each hand at the sides, arms straight. START: standing tall holding both heavy dumbbells at the sides. MIDDLE: walking forward mid-stride, tall posture, shoulders back, dumbbells at the sides. END: standing still and shrugging the shoulders straight up toward the ears with both dumbbells hanging at the sides, arms straight."
+  },
+  {
+    "key": "bike-intervals",
+    "label": "Bike Intervals",
+    "aliases": [
+      "Bike Intervals (optional)",
+      "Air Bike",
+      "Stationary Bike",
+      "Bike",
+      "Zone 2 Bike"
+    ],
+    "desc": "Stationary indoor exercise bike, STRICT SIDE PROFILE: seated on an upright stationary gym bike (no wheels moving forward, flywheel at the front). START: seated upright, easy pedaling, one pedal at the top. MIDDLE: pedaling hard, leaning slightly forward, legs in a different crank position. END: standing up out of the saddle sprinting, hands on the handlebars."
+  },
+  {
+    "key": "bulgarian-split-squat",
+    "label": "Bulgarian Split Squat",
+    "aliases": [
+      "Bulgarian Split Squat (BW or light DB)",
+      "Bulgarian Split Squat (light DB or BW)",
+      "Rear-Foot Elevated Split Squat"
+    ],
+    "desc": "Bulgarian split squat, STRICT SIDE PROFILE facing right: rear foot laces-down on a flat bench behind him, front foot flat on the floor about a stride ahead, one light dumbbell in each hand at the sides. START: standing upright in the split stance. MIDDLE: lowering, front knee bending. END: front thigh about parallel to the floor, front shin near vertical, back knee pointing down toward the floor (not touching), torso upright."
+  },
+  {
+    "key": "incline-db-press",
+    "label": "Incline DB Press",
+    "aliases": [
+      "Incline DB Press (30°, neutral grip)",
+      "Incline Dumbbell Press",
+      "Incline Press"
+    ],
+    "desc": "Incline dumbbell press on a bench set to a LOW 30-degree incline, side view: lying back on the incline bench, feet flat on the floor, one dumbbell in each hand with a neutral grip (palms facing each other). START: arms extended, dumbbells above the upper chest. MIDDLE: lowering, elbows bending. END: dumbbells at the sides of the upper chest, elbows below the bench line and tucked about 45 degrees."
+  },
+  {
+    "key": "calf-tib-raise",
+    "label": "Calf Raise + Tibialis Raise",
+    "aliases": [
+      "Calf Raise + Tibialis Raise",
+      "Tibialis Raise"
+    ],
+    "desc": "Standing calf raise then tibialis raise, STRICT SIDE PROFILE: standing on a flat floor holding a dumbbell in one hand at the side, other hand lightly on a wall/rack for balance. START: standing flat-footed. MIDDLE: calf raise, up on the balls of the feet, heels high. END: tibialis raise, back leaning against a wall with feet a step forward, heels on the floor and toes lifted high toward the shins."
+  },
+  {
+    "key": "single-arm-db-row",
+    "label": "Single-Arm DB Row",
+    "aliases": [
+      "Single-Arm Dumbbell Row",
+      "Dumbbell Row",
+      "Supported Single-Arm DB Row",
+      "One-Arm DB Row"
+    ],
+    "desc": "Single-arm dumbbell row, STRICT SIDE PROFILE: one knee and same-side hand on a flat bench, other foot on the floor, torso flat and parallel to the floor, one dumbbell in the free hand. START: arm hanging straight down, dumbbell below the shoulder. MIDDLE: pulling the dumbbell up, elbow bending. END: dumbbell at the hip/lower ribs, elbow pulled back past the torso, back still flat."
+  },
+  {
+    "key": "split-stance-cable-press",
+    "label": "Split-Stance 1-Arm Cable Press",
+    "aliases": [
+      "Split-Stance 1-Arm Cable Press (low-to-high)",
+      "Single-Arm Cable Press",
+      "Split-Stance Cable Press"
+    ],
+    "desc": "Split-stance single-arm cable press, low-to-high, STRICT SIDE PROFILE facing right AWAY from a cable tower behind him: staggered split stance, one D-handle in the RIGHT hand, cable attached LOW-to-mid on the tower behind, LEFT leg forward. START: handle at the side of the chest, elbow bent back. MIDDLE: pressing forward and slightly up. END: arm fully extended forward and up at about forehead height, cable a straight taut line from the tower behind him to the hand."
+  },
+  {
+    "key": "leg-extension",
+    "label": "Leg Extension",
+    "aliases": [
+      "Leg Extension",
+      "Machine Leg Extension"
+    ],
+    "desc": "Leg extension machine, STRICT SIDE PROFILE: seated upright on a leg extension machine, back against the pad, hands holding the side handles, ankle roller pad on the front of the lower shins. START: knees bent at 90 degrees, feet under the seat. MIDDLE: legs halfway up. END: legs fully straight out in front, knees locked out, roller pad raised."
+  },
+  {
+    "key": "lateral-step-down",
+    "label": "Lateral Step-Down",
+    "aliases": [
+      "Lateral Step-Down",
+      "Lateral Step Down",
+      "Side Step-Down"
+    ],
+    "desc": "Lateral step-down, FRONT VIEW: standing sideways on a low plyo box/step on ONE leg, the other leg hanging off the side of the box, arms reaching forward for balance. START: standing tall on the box on one leg, free leg off the side. MIDDLE: bending the standing knee, hips back, free heel lowering toward the floor. END: free heel lightly tapping the floor beside the box, standing knee bent and tracking over the toes."
+  },
+  {
+    "key": "back-extension-45",
+    "label": "45° Back Extension",
+    "aliases": [
+      "45° Back Extension",
+      "45 Degree Back Extension",
+      "Back Extension",
+      "Hyperextension"
+    ],
+    "desc": "45-degree back extension on a hyperextension bench (the angled roman chair), STRICT SIDE PROFILE: feet locked under the ankle pads on the foot plate, hips resting on the angled thigh pad, arms crossed over the chest. START: body in a straight diagonal line from heels to head (45 degrees). MIDDLE: hinging at the hips, torso lowering forward. END: torso hanging down at the bottom, back neutral, hinged at the hips toward the floor."
+  },
+  {
+    "key": "hammer-curl",
+    "label": "Hammer Curl",
+    "aliases": [
+      "EZ-bar or Hammer Curl",
+      "Hammer Curl",
+      "DB Hammer Curl",
+      "Biceps Curl",
+      "EZ-Bar Curl"
+    ],
+    "desc": "Standing dumbbell hammer curl, STRICT SIDE PROFILE: standing tall, one dumbbell in each hand, neutral grip (palms facing in). START: arms straight down at the sides. MIDDLE: elbows bending, forearms horizontal, upper arms still at the sides. END: dumbbells curled up to the shoulders, elbows pinned at the sides."
+  },
+  {
+    "key": "overhead-cable-tricep-extension",
+    "label": "Overhead Cable Tricep Extension",
+    "aliases": [
+      "Overhead Cable Tricep Extension",
+      "Overhead Cable Triceps Extension",
+      "Overhead Tricep Extension"
+    ],
+    "desc": "Overhead cable triceps extension, STRICT SIDE PROFILE facing AWAY from a cable tower: split stance, leaning forward slightly, rope attachment from a mid-height cable held behind the head with both hands, elbows pointing forward and up beside the head. START: elbows bent, hands behind the head. MIDDLE: forearms extending forward. END: arms fully straight overhead and forward, rope ends ahead of the head, elbows still up by the ears."
+  },
+  {
+    "key": "goblet-squat",
+    "label": "Goblet Squat",
+    "aliases": [
+      "Goblet Squat",
+      "DB Goblet Squat"
+    ],
+    "desc": "Goblet squat, SIDE three-quarter view: holding one dumbbell vertically at the chest with both hands. START: standing tall, feet shoulder width. MIDDLE: halfway down, hips back, knees forward. END: deep squat, thighs at or below parallel, elbows inside the knees, chest up, heels flat."
+  },
+  {
+    "key": "db-reverse-fly",
+    "label": "DB Reverse Fly",
+    "aliases": [
+      "DB Reverse Fly",
+      "Dumbbell Reverse Fly",
+      "Reverse Fly",
+      "Bent-Over Reverse Fly"
+    ],
+    "desc": "Bent-over dumbbell reverse fly, FRONT three-quarter view: standing, hinged forward at the hips with torso nearly parallel to the floor, flat back, soft knees, one light dumbbell in each hand. START: arms hanging straight down under the chest. MIDDLE: arms rising out to the sides. END: arms out wide to the sides at shoulder level with a slight elbow bend, shoulder blades squeezed, torso still hinged."
+  },
+  {
+    "key": "suitcase-carry",
+    "label": "Suitcase Carry",
+    "aliases": [
+      "Suitcase Hold",
+      "Suitcase Carry",
+      "Single-Arm Carry"
+    ],
+    "desc": "Suitcase carry / hold, FRONT VIEW: ONE heavy dumbbell held in the RIGHT hand at the side only, left hand empty. START: standing tall, shoulders level, torso perfectly upright resisting the lean. MIDDLE: walking forward mid-stride, still upright. END: standing tall holding it, shoulders level and not leaning to the dumbbell side."
+  },
+  {
+    "key": "face-pull",
+    "label": "Face Pull",
+    "aliases": [
+      "Facepulls",
+      "Face Pulls",
+      "Cable Face Pull"
+    ],
+    "desc": "Cable face pull, STRICT SIDE PROFILE facing a cable tower: rope attachment on a cable set at upper-chest/face height, standing tall, both hands on the rope ends with palms facing in. START: arms extended straight forward toward the pulley. MIDDLE: pulling the rope toward the face, elbows bending and flaring out high. END: rope ends beside the ears/eyes, elbows high and wide behind the shoulders, hands rotated back (double-biceps pose), cable a straight taut line to the pulley."
+  },
+  {
+    "key": "cable-fly",
+    "label": "Machine / Cable Fly",
+    "aliases": [
+      "Machine / Cable Fly",
+      "Machine / Cable Fly (or Reverse Fly)",
+      "Cable Fly",
+      "Machine Fly",
+      "Pec Deck",
+      "Chest Fly"
+    ],
+    "desc": "Seated pec-deck chest fly machine, FRONT VIEW: sitting upright with back on the pad, hands on the two machine handles at chest height, slight bend in the elbows. START: arms open wide out to the sides at chest height. MIDDLE: arms sweeping forward in an arc, halfway closed. END: hands meeting together in front of the chest, elbows slightly bent."
+  },
+  {
+    "key": "leg-curl",
+    "label": "Leg Curl",
+    "aliases": [
+      "Leg Curl (prone)",
+      "Lying Leg Curl",
+      "Prone Leg Curl",
+      "Hamstring Curl"
+    ],
+    "desc": "Lying (prone) leg curl machine, STRICT SIDE PROFILE: lying face-down on the angled leg curl machine pad, hands gripping the front handles, the roller pad resting on the back of the lower legs just above the heels. START: legs straight. MIDDLE: knees bent to about 45 degrees, heels rising. END: knees bent past 90 degrees, heels curled toward the glutes, hips stay down on the pad."
+  },
+  {
+    "key": "tricep-pushdown",
+    "label": "Tricep Pushdown",
+    "aliases": [
+      "Tricep Pushdown",
+      "Triceps Pushdown",
+      "Cable Pushdown",
+      "Rope Pushdown"
+    ],
+    "desc": "Cable triceps pushdown, STRICT SIDE PROFILE facing a cable tower with a high pulley: standing tall, short straight bar or rope on the high cable, upper arms pinned to the sides. START: elbows bent, forearms above horizontal, hands at chest height. MIDDLE: forearms horizontal. END: arms fully straight down, hands at the thighs, elbows still at the sides."
+  },
+  {
+    "key": "db-rdl",
+    "label": "Dumbbell Romanian Deadlift",
+    "aliases": [
+      "Dumbbell Romanian Deadlift",
+      "DB RDL",
+      "Dumbbell RDL",
+      "DB Romanian Deadlift"
+    ],
+    "desc": "Dumbbell Romanian deadlift, STRICT SIDE PROFILE facing right: one dumbbell in each hand, arms straight. START: standing tall, dumbbells in front of the thighs. MIDDLE: hips hinged back, soft knees, flat back, dumbbells at the knees. END: dumbbells at mid-shin close to the legs, torso about 45-60 degrees forward, flat back, hips far back."
+  },
+  {
+    "key": "leg-press",
+    "label": "Seated Leg Press",
+    "aliases": [
+      "Seated Leg Press",
+      "Leg Press",
+      "45 Degree Leg Press"
+    ],
+    "desc": "45-degree sled leg press machine, STRICT SIDE PROFILE: sitting reclined in the leg press seat, back against the pad, hands on the side handles, both feet flat on the angled sled platform shoulder width. START: legs nearly straight (knees soft), platform pushed away. MIDDLE: knees bending, platform lowering. END: knees bent to about 90 degrees, thighs toward the chest, lower back still on the pad."
+  },
+  {
+    "key": "captains-chair-knee-raise",
+    "label": "Captain's-Chair Knee Raise",
+    "aliases": [
+      "Captain's-Chair Knee Raise",
+      "Captains Chair Knee Raise",
+      "Supported Knee Raise (forearm station)",
+      "Supported Knee Raise",
+      "Hanging Knee Raise"
+    ],
+    "desc": "Captain's chair (vertical knee raise station), STRICT SIDE PROFILE: forearms resting on the padded armrests, hands on the grips, back against the back pad, feet hanging off the floor. START: legs hanging straight down. MIDDLE: knees bending, thighs rising to about 45 degrees. END: knees raised up to hip height or higher, thighs at least parallel to the floor, back still on the pad."
+  },
+  {
+    "key": "pendulum-squat",
+    "label": "Pendulum Squat",
+    "aliases": [
+      "Pendulum Squat",
+      "Pendulum Squat Machine"
+    ],
+    "desc": "Pendulum squat machine, STRICT SIDE PROFILE: shoulders under the machine's shoulder pads, back against the back pad, feet on the angled foot platform, hands on the side handles. START: standing tall, legs nearly straight. MIDDLE: halfway down, knees bending forward, the pad swinging down in an arc. END: deep squat, thighs past parallel, knees far forward over toes, back flat on the pad."
+  },
+  {
+    "key": "chest-supported-row",
+    "label": "Chest-Supported Row",
+    "aliases": [
+      "Chest-Supported Row / T-Bar Row",
+      "Chest-Supported Row",
+      "T-Bar Row",
+      "Chest Supported Row"
+    ],
+    "desc": "Chest-supported dumbbell row on an incline bench, STRICT SIDE PROFILE: lying face-down with chest on a bench set to about 30-45 degrees incline, feet on the floor behind, one dumbbell in each hand. START: arms hanging straight down toward the floor. MIDDLE: rowing, elbows bending. END: dumbbells pulled up beside the lower ribs, elbows behind the torso, chest stays on the pad."
+  },
+  {
+    "key": "assisted-pull-up",
+    "label": "Assisted Pull-Up",
+    "aliases": [
+      "Assisted Pull-Up",
+      "Assisted Pullup",
+      "Assisted Pull Up",
+      "Machine Assisted Pull-Up"
+    ],
+    "desc": "Assisted pull-up machine, STRICT SIDE PROFILE: kneeling on the assistance knee pad of the machine, hands on the high handles above. START: hanging, arms straight overhead. MIDDLE: pulling up, elbows bending. END: chin above the hands, elbows pulled down at the sides, chest up."
+  },
+  {
+    "key": "db-shrug",
+    "label": "DB Shrug",
+    "aliases": [
+      "DB Shrug",
+      "Dumbbell Shrug",
+      "Shrug",
+      "Shrugs"
+    ],
+    "desc": "Dumbbell shrug, FRONT VIEW: standing tall, one heavy dumbbell in each hand at the sides, arms straight. START: shoulders relaxed down. MIDDLE: shoulders rising. END: shoulders shrugged straight up toward the ears, arms still straight, head neutral."
+  },
+  {
+    "key": "bench-elevated-plank",
+    "label": "Bench-Elevated Plank",
+    "aliases": [
+      "Bench-Elevated Plank",
+      "Incline Plank",
+      "Elevated Plank"
+    ],
+    "desc": "Bench-elevated forearm plank (incline plank) at the gym, STRICT SIDE PROFILE: forearms resting on a flat weight bench, toes on the floor, body a straight line from heels to head on an incline. Only 2 frames really differ, so: START: setting up, knees on the floor, forearms on the bench. MIDDLE: knees lifted, body straight. END: holding the straight-line plank, glutes squeezed, neutral neck."
+  },
+  {
+    "key": "calf-raise",
+    "label": "Calf Raise",
+    "aliases": [
+      "Calf Raise",
+      "Calf Raise (flat-floor BW)",
+      "Standing Calf Raise",
+      "Bodyweight Calf Raise"
+    ],
+    "desc": "Standing calf raise on the flat floor, STRICT SIDE PROFILE: standing tall, one hand lightly on a rack upright for balance, other hand holding a dumbbell at the side. START: feet flat. MIDDLE: heels halfway up. END: high on the balls of the feet, heels lifted as high as possible, body tall."
+  },
+  {
+    "key": "cable-lateral-raise",
+    "label": "Cable Lateral Raise",
+    "aliases": [
+      "Cable Lateral Raise",
+      "Single-Arm Cable Lateral Raise"
+    ],
+    "desc": "Single-arm cable lateral raise, FRONT VIEW: standing side-on to a cable tower, D-handle on a LOW pulley held in the hand farthest from the tower, the cable crossing in front of the body, other hand on the tower. START: working hand in front of the opposite hip. MIDDLE: arm rising out to the side at 45 degrees. END: arm out to the side at shoulder height, slight elbow bend, cable a straight taut line to the low pulley."
+  },
+  {
+    "key": "db-bench-press",
+    "label": "Neutral-Grip DB Bench Press",
+    "aliases": [
+      "Flat Neutral-Grip DB / Machine Press",
+      "Neutral-Grip DB Bench Press",
+      "DB Bench Press",
+      "Dumbbell Bench Press",
+      "Flat DB Press"
+    ],
+    "desc": "Flat dumbbell bench press with neutral grip (palms facing each other), side view: lying face-up on a flat bench, feet flat on the floor, one dumbbell in each hand. START: arms straight, dumbbells above the chest. MIDDLE: lowering, elbows bending. END: dumbbells at the sides of the chest, elbows tucked about 45 degrees, just below the bench line."
+  }
+]

@@ -1,0 +1,611 @@
+{
+  "basePath": "/exercise-art",
+  "exercises": [
+    {
+      "key": "back-squat",
+      "label": "Back Squat",
+      "aliases": [
+        "Barbell Back Squat"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "barbell-rdl",
+      "label": "Barbell RDL",
+      "aliases": [
+        "Romanian Deadlift",
+        "Barbell Romanian Deadlift",
+        "RDL"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "flat-barbell-bench-press",
+      "label": "Flat Barbell Bench Press",
+      "aliases": [
+        "Bench Press",
+        "Barbell Bench Press",
+        "Flat Barbell / Neutral-Grip DB Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "seated-cable-row",
+      "label": "Seated Cable Row",
+      "aliases": [
+        "Low Row",
+        "Low Row (plate-loaded or cable)",
+        "Seated Row",
+        "Cable Row",
+        "Seated Cable Row"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "lat-pulldown",
+      "label": "Lat Pulldown",
+      "aliases": [
+        "Neutral-Grip Lat Pulldown",
+        "Lat Pulldown",
+        "Pulldown"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "single-leg-db-rdl",
+      "label": "Single-Leg DB RDL",
+      "aliases": [
+        "Single-Leg Dumbbell RDL",
+        "Single Leg RDL",
+        "Single-Leg Romanian Deadlift"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "lateral-raise",
+      "label": "Lateral Raise",
+      "aliases": [
+        "Lateral Raise (cable or DB)",
+        "DB Lateral Raise",
+        "Dumbbell Lateral Raise",
+        "Side Raise"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "cable-woodchop",
+      "label": "Standing Cable Woodchop",
+      "aliases": [
+        "Standing Woodchop (cable or DB, high-to-low)",
+        "Standing Cable Woodchop (high-to-low)",
+        "Woodchop",
+        "Cable Woodchop"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "lateral-lunge",
+      "label": "Lateral Lunge",
+      "aliases": [
+        "Lateral Lunge (goblet DB)",
+        "Goblet Lateral Lunge",
+        "Side Lunge"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "seated-db-shoulder-press",
+      "label": "Seated DB Shoulder Press",
+      "aliases": [
+        "Seated DB Shoulder Press (neutral grip)",
+        "Seated Dumbbell Shoulder Press",
+        "DB Shoulder Press",
+        "Shoulder Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "straight-arm-pulldown",
+      "label": "Straight-Arm Pulldown",
+      "aliases": [
+        "Straight-Arm Pulldown or DB Pullover",
+        "Straight-Arm Cable Pulldown",
+        "Straight Arm Pulldown"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "farmer-carry",
+      "label": "Farmer Carry + Shrug",
+      "aliases": [
+        "Farmer Carry + Shrug",
+        "Farmer Carry",
+        "Farmers Walk",
+        "Farmer's Carry"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "bike-intervals",
+      "label": "Bike Intervals",
+      "aliases": [
+        "Bike Intervals (optional)",
+        "Air Bike",
+        "Stationary Bike",
+        "Bike",
+        "Zone 2 Bike"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "bulgarian-split-squat",
+      "label": "Bulgarian Split Squat",
+      "aliases": [
+        "Bulgarian Split Squat (BW or light DB)",
+        "Bulgarian Split Squat (light DB or BW)",
+        "Rear-Foot Elevated Split Squat"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "incline-db-press",
+      "label": "Incline DB Press",
+      "aliases": [
+        "Incline DB Press (30°, neutral grip)",
+        "Incline Dumbbell Press",
+        "Incline Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "calf-tib-raise",
+      "label": "Calf Raise + Tibialis Raise",
+      "aliases": [
+        "Calf Raise + Tibialis Raise",
+        "Tibialis Raise"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "single-arm-db-row",
+      "label": "Single-Arm DB Row",
+      "aliases": [
+        "Single-Arm Dumbbell Row",
+        "Dumbbell Row",
+        "Supported Single-Arm DB Row",
+        "One-Arm DB Row"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "split-stance-cable-press",
+      "label": "Split-Stance 1-Arm Cable Press",
+      "aliases": [
+        "Split-Stance 1-Arm Cable Press (low-to-high)",
+        "Single-Arm Cable Press",
+        "Split-Stance Cable Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "leg-extension",
+      "label": "Leg Extension",
+      "aliases": [
+        "Leg Extension",
+        "Machine Leg Extension"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "lateral-step-down",
+      "label": "Lateral Step-Down",
+      "aliases": [
+        "Lateral Step-Down",
+        "Lateral Step Down",
+        "Side Step-Down"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "back-extension-45",
+      "label": "45° Back Extension",
+      "aliases": [
+        "45° Back Extension",
+        "45 Degree Back Extension",
+        "Back Extension",
+        "Hyperextension"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "hammer-curl",
+      "label": "Hammer Curl",
+      "aliases": [
+        "EZ-bar or Hammer Curl",
+        "Hammer Curl",
+        "DB Hammer Curl",
+        "Biceps Curl",
+        "EZ-Bar Curl"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "overhead-cable-tricep-extension",
+      "label": "Overhead Cable Tricep Extension",
+      "aliases": [
+        "Overhead Cable Tricep Extension",
+        "Overhead Cable Triceps Extension",
+        "Overhead Tricep Extension"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "goblet-squat",
+      "label": "Goblet Squat",
+      "aliases": [
+        "Goblet Squat",
+        "DB Goblet Squat"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "db-reverse-fly",
+      "label": "DB Reverse Fly",
+      "aliases": [
+        "DB Reverse Fly",
+        "Dumbbell Reverse Fly",
+        "Reverse Fly",
+        "Bent-Over Reverse Fly"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "suitcase-carry",
+      "label": "Suitcase Carry",
+      "aliases": [
+        "Suitcase Hold",
+        "Suitcase Carry",
+        "Single-Arm Carry"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    }
+  ]
+}

@@ -65,6 +65,21 @@ A single JSON object (the `Week[]` array shape is retired):
 - **No sample fallback** (D13). A fresh device hydrates from the seam or fails visibly. Never a fictional program persisted as truth.
 - **Slug rule** (shared): lowercase, alphanumerics and dashes, runs of other chars collapse to one dash, trimmed (`server/lib/point-one-store.ts` `slugify`).
 
+## Exercise art (avatar slideshows)
+
+The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Middle → End) of his pixel avatar doing the movement. Art is keyed by **exercise name**, not by program data: `program.json` is unchanged, and the brain never writes art fields. An exercise with no art renders exactly as before (no image, no placeholder).
+
+- **Registry** `shared/exercise-art.json` (generated, bundled into the client): `{ basePath: "/exercise-art", exercises: [{ key, label, aliases[], frames: [{ file, caption }] }] }`. Source of truth for keys/labels/aliases/prompt text is `exercise-art/specs.json`; `compose.py` rebuilds the registry from specs plus whatever frames exist on disk.
+- **Frames** `client/public/exercise-art/<key>/<n>.png` (480×400, cream `#FFF8EB` matching the panel), served as static files outside the `/api` secret gate. One set per unique movement, reused by every session and generation.
+- **Matching** (`shared/exerciseArt.ts`): `normalizeExerciseName` lowercases, drops parentheticals (`Lateral Raise (cable or DB)` → `lateral raise`), drops apostrophes/`°`, collapses other non-alphanumerics to one space; then exact lookup against key (dashes as spaces), label, and aliases. No fuzzy matching — a name that doesn't match gets no art rather than the wrong art. Variant names that need different art get their own key (e.g. `cable-lateral-raise` vs `lateral-raise`, `calf-raise` vs `calf-tib-raise`).
+- **Pipeline (on demand, when the brain introduces a new movement):**
+  1. `npx tsx exercise-art/missing.ts <path-to>/point-one/workout/program.json` lists unmatched names (`queue` lines exit 1; `history` lines are informational).
+  2. If an existing key fits, add the name to that entry's `aliases` in `exercise-art/specs.json`. Otherwise add `{ key, label, aliases, desc }` — `desc` is the form brief (equipment, view, start/middle/end positions).
+  3. `exercise-art/gen.sh <key>…` (parallel via `PAR`, default 3) generates a 2×2 sheet per key with Codex CLI's built-in image generation, always conditioned on `exercise-art/avatar-ref.png`. Codex is signed in with his ChatGPT plan (no API key), so generation has no per-image cost — the same route the PT illustrations used. Sheets land in `exercise-art/sheets/` (gitignored).
+  4. **Look at every sheet** before composing: correct equipment, sane anatomy, gym exercises not on the floor, start/middle/end actually differ. Regenerate (re-run `gen.sh <key>`, tightening `desc`) if not.
+  5. `exercise-art/.venv/bin/python exercise-art/compose.py <key>…` slices, aligns and writes the frames and the registry (first run: `python3 -m venv exercise-art/.venv && exercise-art/.venv/bin/pip install pillow`).
+  6. `node tests/exercise-art.e2e.mjs <program.json> [screenshot-dir]` checks in a phone viewport that every matched exercise in every queued session shows a slideshow, images decode, an unknown name shows none, and a swipe advances. Then `npm run check`, commit, push `main`; Railway redeploys.
+
 ## How a session flows
 
 1. App loads → if localStorage is empty, fetches the program from `/api/program` (localStorage wins if present, so in-progress logged sets are never clobbered; falls back to bundled sample if offline + empty).

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Exercise, SetResult, PerformedSession } from '@/types/workout';
 import { SetLogger } from './SetLogger';
+import { ExerciseSlideshow } from './ExerciseSlideshow';
 import { EditExerciseDialog } from './EditExerciseDialog';
 import { ExerciseHistoryDialog } from './ExerciseHistoryDialog';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -300,6 +301,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
             )}
           </CardHeader>
           <CardContent>
+            <ExerciseSlideshow key={exercise.name} exerciseName={exercise.name} />
             {exercise.notes && (
               <p className="text-sm text-gray-600 italic">{exercise.notes}</p>
             )}
