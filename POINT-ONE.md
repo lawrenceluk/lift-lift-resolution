@@ -113,6 +113,14 @@ Stale Supabase/OpenRouter vars from the old app are now ignored; remove them if 
 
 `program.json` is already committed to `point-one@main`, so the read path works as soon as the token + env are set.
 
+## Deploy to Cloudflare Workers
+
+From a clean checkout with Node 22, run `npm ci` and `npm run deploy:worker` using the existing Cloudflare account. Run `npm run dev:worker` to start the local Worker. Both commands set Wrangler's build platform to Node so Express's body parser can use Node streams. Wrangler builds the Vite client into `dist/public` and uploads it as Static Assets. The Worker runs the same four Express routes as Railway and uses the GitHub Contents API store. It defaults to `lawrenceluk/point-one@main` and the `point-one/workout` directory. The Worker also honors `GITHUB_REPO`, `GITHUB_BRANCH`, and `POINT_ONE_WORKOUT_PATH` bindings if the deployment uses different values.
+
+Configure `APP_SECRET` and `GITHUB_TOKEN` as encrypted Worker secrets. Use the same app access code to preserve existing device access. The GitHub token needs Contents read and write access to the data repo. Until the access code is configured, the SPA and `/api/health` work and every protected endpoint returns `401`.
+
+Verify the SPA, `/pt`, and the four API routes on `workers.dev`, including authenticated reads and invalid-session validation, before changing `lift.luk.xyz`. Keep a snapshot of the Lift DNS record and the Railway service running for rollback. After changing the domain, repeat the checks and confirm `x-railway-edge` is absent. Restore the previous DNS and routing if the checks fail.
+
 ## Deferred (not built)
 
 - Real PWA / service worker — "local-first" is localStorage only today; true offline-install would be net-new.
