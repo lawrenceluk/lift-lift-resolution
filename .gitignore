@@ -11,6 +11,11 @@ dist/
 build/
 *.tsbuildinfo
 
+# Wrangler local state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+
 # Environment variables
 .env
 .env.local
