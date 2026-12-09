@@ -606,6 +606,363 @@
           "caption": "End"
         }
       ]
+    },
+    {
+      "key": "face-pull",
+      "label": "Face Pull",
+      "aliases": [
+        "Facepulls",
+        "Face Pulls",
+        "Cable Face Pull"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "cable-fly",
+      "label": "Machine / Cable Fly",
+      "aliases": [
+        "Machine / Cable Fly",
+        "Machine / Cable Fly (or Reverse Fly)",
+        "Cable Fly",
+        "Machine Fly",
+        "Pec Deck",
+        "Chest Fly"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "leg-curl",
+      "label": "Leg Curl",
+      "aliases": [
+        "Leg Curl (prone)",
+        "Lying Leg Curl",
+        "Prone Leg Curl",
+        "Hamstring Curl"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "tricep-pushdown",
+      "label": "Tricep Pushdown",
+      "aliases": [
+        "Tricep Pushdown",
+        "Triceps Pushdown",
+        "Cable Pushdown",
+        "Rope Pushdown"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "db-rdl",
+      "label": "Dumbbell Romanian Deadlift",
+      "aliases": [
+        "Dumbbell Romanian Deadlift",
+        "DB RDL",
+        "Dumbbell RDL",
+        "DB Romanian Deadlift"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "leg-press",
+      "label": "Seated Leg Press",
+      "aliases": [
+        "Seated Leg Press",
+        "Leg Press",
+        "45 Degree Leg Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "captains-chair-knee-raise",
+      "label": "Captain's-Chair Knee Raise",
+      "aliases": [
+        "Captain's-Chair Knee Raise",
+        "Captains Chair Knee Raise",
+        "Supported Knee Raise (forearm station)",
+        "Supported Knee Raise",
+        "Hanging Knee Raise"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "pendulum-squat",
+      "label": "Pendulum Squat",
+      "aliases": [
+        "Pendulum Squat",
+        "Pendulum Squat Machine"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "chest-supported-row",
+      "label": "Chest-Supported Row",
+      "aliases": [
+        "Chest-Supported Row / T-Bar Row",
+        "Chest-Supported Row",
+        "T-Bar Row",
+        "Chest Supported Row"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "assisted-pull-up",
+      "label": "Assisted Pull-Up",
+      "aliases": [
+        "Assisted Pull-Up",
+        "Assisted Pullup",
+        "Assisted Pull Up",
+        "Machine Assisted Pull-Up"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "db-shrug",
+      "label": "DB Shrug",
+      "aliases": [
+        "DB Shrug",
+        "Dumbbell Shrug",
+        "Shrug",
+        "Shrugs"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "bench-elevated-plank",
+      "label": "Bench-Elevated Plank",
+      "aliases": [
+        "Bench-Elevated Plank",
+        "Incline Plank",
+        "Elevated Plank"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "calf-raise",
+      "label": "Calf Raise",
+      "aliases": [
+        "Calf Raise",
+        "Calf Raise (flat-floor BW)",
+        "Standing Calf Raise",
+        "Bodyweight Calf Raise"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "cable-lateral-raise",
+      "label": "Cable Lateral Raise",
+      "aliases": [
+        "Cable Lateral Raise",
+        "Single-Arm Cable Lateral Raise"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
+    },
+    {
+      "key": "db-bench-press",
+      "label": "Neutral-Grip DB Bench Press",
+      "aliases": [
+        "Flat Neutral-Grip DB / Machine Press",
+        "Neutral-Grip DB Bench Press",
+        "DB Bench Press",
+        "Dumbbell Bench Press",
+        "Flat DB Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
     }
   ]
 }
