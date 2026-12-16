@@ -78,7 +78,7 @@ The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Mi
   3. `exercise-art/gen.sh <key>…` (parallel via `PAR`, default 3) generates a 2×2 sheet per key with Codex CLI's built-in image generation, always conditioned on `exercise-art/avatar-ref.png`. Codex is signed in with his ChatGPT plan (no API key), so generation has no per-image cost — the same route the PT illustrations used. Sheets land in `exercise-art/sheets/` (gitignored).
   4. **Look at every sheet** before composing: correct equipment, sane anatomy, gym exercises not on the floor, start/middle/end actually differ. Regenerate (re-run `gen.sh <key>`, tightening `desc`) if not.
   5. `exercise-art/.venv/bin/python exercise-art/compose.py <key>…` slices, aligns and writes the frames and the registry (first run: `python3 -m venv exercise-art/.venv && exercise-art/.venv/bin/pip install pillow`).
-  6. `node tests/exercise-art.e2e.mjs <program.json> [screenshot-dir]` checks in a phone viewport that every matched exercise in every queued session shows a slideshow, images decode, an unknown name shows none, and a swipe advances. Then `npm run check`, commit, push `main`; Railway redeploys.
+  6. `node tests/exercise-art.e2e.mjs <program.json> [screenshot-dir]` checks in a phone viewport that every matched exercise in every queued session shows a slideshow, images decode, an unknown name shows none, and a swipe advances. Then `npm run check`, commit, and deploy by hand (see **Deploy to Cloudflare Workers** below). Pushing `main` does not update lift.luk.xyz.
 
 ## How a session flows
 
@@ -87,7 +87,10 @@ The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Mi
 3. Complete the session → `POST /api/session` fires (non-blocking; if offline, data stays local and a toast says it'll sync). The hydrated session lands as a commit in the Point One repo.
 4. "Pull latest program from Point One" (header menu) re-fetches `program.json` when the brain has progressed the block (confirms first if there are unsynced logged sets).
 
-## Deploy to Railway (durable, phone-accessible)
+## Deploy to Railway (retired for lift.luk.xyz)
+
+**Live app is no longer on Railway.** Since Dec 9 2026 lift.luk.xyz is served by the Cloudflare Worker `lift-lift-resolution`, deployed by hand with `npm run deploy:worker` from the worker branch (see below). The Railway service and its auto-deploy on push to `main` no longer serve the domain. The rest of this section is kept for rollback.
+
 
 A deployed instance can't see your local repo, so it uses the **GitHub-API store** (`POINT_ONE_STORE=github`) — it reads `program.json` from and commits session logs to `lawrenceluk/point-one@main` over the GitHub contents API.
 
@@ -114,6 +117,8 @@ Stale Supabase/OpenRouter vars from the old app are now ignored; remove them if 
 `program.json` is already committed to `point-one@main`, so the read path works as soon as the token + env are set.
 
 ## Deploy to Cloudflare Workers
+
+**This is the live deploy path (since Dec 9 2026).** Nothing deploys on push: after merging a change into the worker branch, run `npm run deploy:worker` by hand, then check `lift.luk.xyz` (for art, `/exercise-art/<key>/1.png` must return `image/png`). The worker branch started as `migrate/cloudflare-workers` (c3b5c69, deployed Dec 9) and is now `deploy/worker-arnold-art` (640fc01, deployed Dec 16 as version d25cac98-533d-4f0d-b6b9-06264cc090ba; rollback 1a395508-2606-4975-8de4-b3ea759010cd). `main` has not been merged with the worker changes, so base new work on the worker branch and redeploy from it. List versions with `npx wrangler@4.172.1 deployments list --name lift-lift-resolution`.
 
 From a clean checkout with Node 22, run `npm ci` and `npm run deploy:worker` using the existing Cloudflare account. Run `npm run dev:worker` to start the local Worker. Both commands set Wrangler's build platform to Node so Express's body parser can use Node streams. Wrangler builds the Vite client into `dist/public` and uploads it as Static Assets. The Worker runs the same four Express routes as Railway and uses the GitHub Contents API store. It defaults to `lawrenceluk/point-one@main` and the `point-one/workout` directory. The Worker also honors `GITHUB_REPO`, `GITHUB_BRANCH`, and `POINT_ONE_WORKOUT_PATH` bindings if the deployment uses different values.
 
