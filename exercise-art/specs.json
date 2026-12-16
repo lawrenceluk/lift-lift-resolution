@@ -428,5 +428,14 @@
       "Flat DB Press"
     ],
     "desc": "Flat dumbbell bench press with neutral grip (palms facing each other), side view: lying face-up on a flat bench, feet flat on the floor, one dumbbell in each hand. START: arms straight, dumbbells above the chest. MIDDLE: lowering, elbows bending. END: dumbbells at the sides of the chest, elbows tucked about 45 degrees, just below the bench line."
+  },
+  {
+    "key": "arnold-press",
+    "label": "Arnold Press",
+    "aliases": [
+      "Seated Arnold Press",
+      "DB Arnold Press"
+    ],
+    "desc": "Seated dumbbell Arnold press on an upright bench with a back pad, FRONT VIEW facing the viewer so the rotation of the forearms is visible, one dumbbell in each hand. START: dumbbells in front of the face at chin height, elbows bent and tucked in front of the chest, palms facing his own face. MIDDLE: elbows swinging out to the sides as the wrists rotate, dumbbells at forehead height, palms turning to face sideways. END: arms extended overhead with a slight bend in the elbows, dumbbells above the shoulders, palms facing forward (away from him), back against the pad, feet flat on the floor."
   }
 ]

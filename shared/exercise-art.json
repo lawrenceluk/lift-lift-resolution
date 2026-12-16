@@ -963,6 +963,28 @@
           "caption": "End"
         }
       ]
+    },
+    {
+      "key": "arnold-press",
+      "label": "Arnold Press",
+      "aliases": [
+        "Seated Arnold Press",
+        "DB Arnold Press"
+      ],
+      "frames": [
+        {
+          "file": "1.png",
+          "caption": "Start"
+        },
+        {
+          "file": "2.png",
+          "caption": "Middle"
+        },
+        {
+          "file": "3.png",
+          "caption": "End"
+        }
+      ]
     }
   ]
 }
