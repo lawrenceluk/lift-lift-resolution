@@ -78,7 +78,7 @@ The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Mi
   3. `exercise-art/gen.sh <key>…` (parallel via `PAR`, default 3) generates a 2×2 sheet per key with Codex CLI's built-in image generation, always conditioned on `exercise-art/avatar-ref.png`. Codex is signed in with his ChatGPT plan (no API key), so generation has no per-image cost — the same route the PT illustrations used. Sheets land in `exercise-art/sheets/` (gitignored).
   4. **Look at every sheet** before composing: correct equipment, sane anatomy, gym exercises not on the floor, start/middle/end actually differ. Regenerate (re-run `gen.sh <key>`, tightening `desc`) if not.
   5. `exercise-art/.venv/bin/python exercise-art/compose.py <key>…` slices, aligns and writes the frames and the registry (first run: `python3 -m venv exercise-art/.venv && exercise-art/.venv/bin/pip install pillow`).
-  6. `node tests/exercise-art.e2e.mjs <program.json> [screenshot-dir]` checks in a phone viewport that every matched exercise in every queued session shows a slideshow, images decode, an unknown name shows none, and a swipe advances. Then `npm run check`, commit, push `main`; Railway redeploys.
+  6. `node tests/exercise-art.e2e.mjs <program.json> [screenshot-dir]` checks in a phone viewport that every matched exercise in every queued session shows a slideshow, images decode, an unknown name shows none, and a swipe advances. Then `npm run check` and commit. **Pushing `main` does not deploy:** since Dec 9 2026 lift.luk.xyz is a Cloudflare Worker deployed by hand (`npm run deploy:worker`) from the worker branch `deploy/worker-arnold-art`; see POINT-ONE.md there. Bring the change onto that branch and deploy from it.
 
 ## How a session flows
 
@@ -87,7 +87,10 @@ The expanded exercise card shows a swipeable 2–4 frame slideshow (Start → Mi
 3. Complete the session → `POST /api/session` fires (non-blocking; if offline, data stays local and a toast says it'll sync). The hydrated session lands as a commit in the Point One repo.
 4. "Pull latest program from Point One" (header menu) re-fetches `program.json` when the brain has progressed the block (confirms first if there are unsynced logged sets).
 
-## Deploy to Railway (durable, phone-accessible)
+## Deploy to Railway (retired for lift.luk.xyz)
+
+**Live app is no longer on Railway.** Since Dec 9 2026 lift.luk.xyz is the Cloudflare Worker `lift-lift-resolution`, deployed by hand from branch `deploy/worker-arnold-art` (was `migrate/cloudflare-workers`). This section is kept for rollback.
+
 
 A deployed instance can't see your local repo, so it uses the **GitHub-API store** (`POINT_ONE_STORE=github`) — it reads `program.json` from and commits session logs to `lawrenceluk/point-one@main` over the GitHub contents API.
 
