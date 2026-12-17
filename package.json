@@ -12,7 +12,10 @@
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc",
     "db:push": "drizzle-kit push",
-    "test:e2e": "node tests/mid-workout-sync.e2e.mjs"
+    "test:e2e": "node tests/mid-workout-sync.e2e.mjs",
+    "build:client": "vite build",
+    "deploy:worker": "WRANGLER_BUILD_PLATFORM=node npx --yes wrangler@4.172.1 deploy",
+    "dev:worker": "WRANGLER_BUILD_PLATFORM=node npx --yes wrangler@4.172.1 dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

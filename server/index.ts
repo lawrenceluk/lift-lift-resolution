@@ -1,6 +1,11 @@
 import express, { type Request, Response, NextFunction } from "express";
+import { GitHubApiPointOneStore, LocalGitPointOneStore } from "./lib/point-one-store";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+
+const store = process.env.POINT_ONE_STORE === "github"
+  ? new GitHubApiPointOneStore()
+  : new LocalGitPointOneStore();
 
 const app = express();
 app.use(express.json());
@@ -37,7 +42,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  const server = await registerRoutes(app);
+  const server = registerRoutes(app, () => store);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

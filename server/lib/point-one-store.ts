@@ -372,13 +372,3 @@ export class GitHubApiPointOneStore implements PointOneStore {
     return body.sha;
   }
 }
-
-/**
- * Default store used by the routes. Selected by POINT_ONE_STORE:
- *   - "github" → GitHubApiPointOneStore (remote deploy; needs GITHUB_TOKEN).
- *   - anything else / unset → LocalGitPointOneStore (local dev — unchanged).
- */
-export const pointOneStore: PointOneStore =
-  process.env.POINT_ONE_STORE === "github"
-    ? new GitHubApiPointOneStore()
-    : new LocalGitPointOneStore();
