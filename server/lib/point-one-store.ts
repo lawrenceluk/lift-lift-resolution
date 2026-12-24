@@ -2,6 +2,7 @@ import { execFile } from "child_process";
 import { promisify } from "util";
 import { readFile, writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { isStale, StaleSessionError } from "./session-version";
 
 const execFileAsync = promisify(execFile);
 
@@ -19,7 +20,8 @@ export interface PointOneStore {
   readProgram(): Promise<unknown>;
   /** Read the PT home-exercise sheet (markdown) the brain keeps next to the program. */
   readPtProgram(): Promise<string>;
-  /** Append a performed session (actuals). Returns the written path + whether it committed. */
+  /** Append a performed session (actuals). Returns the written path + whether it committed.
+   *  Throws StaleSessionError rather than replace a newer copy of the same session. */
   writeSession(session: unknown): Promise<{ path: string; committed: boolean }>;
 }
 
@@ -174,7 +176,10 @@ export class LocalGitPointOneStore implements PointOneStore {
     }
 
     await mkdir(logDir, { recursive: true });
-    // Overwrite if the same date+slug already exists — it's the same session re-saved.
+    // Overwrite if the same date+slug already exists — it's the same session re-saved,
+    // unless the one on file is newer.
+    const filed = await readFile(filePath, "utf8").catch(() => undefined);
+    if (filed !== undefined && isStale(session, filed)) throw new StaleSessionError(filePath);
     await writeFile(filePath, JSON.stringify(session, null, 2) + "\n", "utf8");
 
     const committed = await this.commitFile(filePath, String(s.name), date);
@@ -323,8 +328,11 @@ export class GitHubApiPointOneStore implements PointOneStore {
     const url = `${this.apiBase}/repos/${this.repo}/contents/${targetPath}`;
 
     // Create-or-update: the contents API needs the existing blob `sha` to update
-    // a file in place; omitting it creates a new file. Look it up first.
-    const sha = await this.fileSha(targetPath);
+    // a file in place; omitting it creates a new file. Look it up first. The sha
+    // also makes GitHub refuse the write if the file changes after this check.
+    const filed = await this.filedSession(targetPath);
+    if (filed && isStale(session, filed.text)) throw new StaleSessionError(targetPath);
+    const sha = filed?.sha;
 
     const content = Buffer.from(JSON.stringify(session, null, 2)).toString("base64");
     const putBody: Record<string, unknown> = {
@@ -352,9 +360,9 @@ export class GitHubApiPointOneStore implements PointOneStore {
     return { path: targetPath, committed: true };
   }
 
-  /** Return the blob sha of an existing file, or undefined if it doesn't exist
-   *  (404). Any other non-2xx is an error worth surfacing. */
-  private async fileSha(filePath: string): Promise<string | undefined> {
+  /** Return an existing file's blob sha and text, or undefined if it doesn't
+   *  exist (404). Any other non-2xx is an error worth surfacing. */
+  private async filedSession(filePath: string): Promise<{ sha?: string; text: string } | undefined> {
     const url = `${this.apiBase}/repos/${this.repo}/contents/${filePath}?ref=${encodeURIComponent(
       this.branch,
     )}`;
@@ -368,7 +376,7 @@ export class GitHubApiPointOneStore implements PointOneStore {
         `GitHub GET contents (sha lookup) for ${filePath} failed: ${res.status} ${res.statusText}. ${snippet}`,
       );
     }
-    const body = (await res.json()) as { sha?: string };
-    return body.sha;
+    const body = (await res.json()) as { sha?: string; content?: string };
+    return { sha: body.sha, text: Buffer.from(body.content ?? "", "base64").toString("utf8") };
   }
 }

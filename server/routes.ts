@@ -1,6 +1,7 @@
 import type { Express, RequestHandler } from "express";
 import { createServer, type Server } from "http";
 import type { PointOneStore } from "./lib/point-one-store";
+import { StaleSessionError } from "./lib/session-version";
 
 export function registerRoutes(
   app: Express,
@@ -75,6 +76,11 @@ export function registerRoutes(
       const { path, committed } = await getStore().writeSession(body);
       res.json({ ok: true, path, committed });
     } catch (err) {
+      if (err instanceof StaleSessionError) {
+        // Not retryable: the sender's copy is out of date and the filed one stands.
+        res.status(409).json({ message: err.message, path: err.path });
+        return;
+      }
       res.status(500).json({ message: (err as Error).message });
     }
   });

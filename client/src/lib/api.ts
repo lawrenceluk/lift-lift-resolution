@@ -118,11 +118,19 @@ export interface PostSessionResult {
 /**
  * Write path: POST one performed session record (device-truth actuals). The
  * backend files it by `performedDate` (D8) and commits that one file — never
- * the program. Same-day re-delivery overwrites the same file (D9).
+ * the program. Same-day re-delivery overwrites the same file (D9), unless a newer
+ * copy is already filed (409): that copy stands, so this one needs no retry.
  */
 export async function postSession(session: PerformedSession): Promise<PostSessionResult> {
-  return apiRequest<PostSessionResult>('/session', {
-    method: 'POST',
-    body: JSON.stringify(session),
-  });
+  try {
+    return await apiRequest<PostSessionResult>('/session', {
+      method: 'POST',
+      body: JSON.stringify(session),
+    });
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 409) {
+      return { ok: true, committed: false, path: JSON.parse(err.message).path };
+    }
+    throw err;
+  }
 }

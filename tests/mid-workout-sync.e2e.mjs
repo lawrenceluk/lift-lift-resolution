@@ -3,7 +3,7 @@
 // Run: npm run test:e2e
 import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -171,6 +171,19 @@ await scenario('after departure the record delivers and the new generation appli
   check(posts === 1, `delivered ${posts} times`);
   check(s.local['s-gen1-b']?.record.sealed === 'departure', 'record not sealed');
   check(s.local['s-gen1-b']?.record.exercises[0].sets.length === 1, 'sets lost at departure');
+});
+
+await scenario('a newer copy is already filed: ours is dropped from the outbox, not retried forever', async (page) => {
+  publish(envelope(1, [session('s-gen1-b', 'Session B')]));
+  const file = path.join(workout, 'log', `${today}-session-b.json`);
+  const filed = JSON.stringify({ ...record('s-gen1-b', 'Session B', [logged(1), logged(2)]), updatedAt: new Date(Date.now() + 60_000).toISOString() });
+  writeFileSync(file, filed);
+  await seed(page, seedState({ 's-gen1-b': { record: { ...record('s-gen1-b', 'Session B', [logged(1)]), sealed: 'departure', departedAt: new Date().toISOString() }, delivery: 'saved' } }));
+  const refused = page.waitForResponse((r) => r.url().endsWith('/api/session'), { timeout: 5000 });
+  await page.goto(`${BASE}/`);
+  check((await refused).status() === 409, 'older copy was accepted');
+  await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).local['s-gen1-b']?.delivery === 'delivered', STORE, { timeout: 3000 });
+  check(readFileSync(file, 'utf8') === filed, 'newer file changed');
 });
 
 await scenario('fresh device still hydrates from the seam (D13)', async (page) => {
